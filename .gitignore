@@ -1,0 +1,38 @@
+# Python 環境與快取
+__pycache__/
+*.py[cod]
+*.class
+.venv/
+venv/
+.env
+*.pyc
+*.db
+*.sqlite3
+
+# Selenium 驅動與暫存檔
+*.log
+selenium_*
+chromedriver*
+geckodriver*
+
+# 系統隱藏檔
+.DS_Store
+Thumbs.db
+
+# 編輯器設定
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 組員個人後端連線設定
+/frontend/js/config.local.js
+
+# 建置產物
+dist/
+build/
+*.min.js
+*.min.css
+
+# 節點模組（若未來引入建置工具）
+node_modules/

@@ -1,0 +1,2813 @@
+[
+  {
+    "game_id": 1,
+    "title": "霧港紀行",
+    "developer": "紙舟工作室",
+    "authors": [
+      {
+        "id": 1,
+        "name": "紙舟工作室"
+      },
+      {
+        "id": 8,
+        "name": "潮線協作社"
+      }
+    ],
+    "price": 0,
+    "price_type": "free",
+    "currency": "USD",
+    "rating": null,
+    "rating_count": 0,
+    "platforms": [
+      "Windows",
+      "macOS"
+    ],
+    "tags": [
+      "Action",
+      "RPG",
+      "Roguelike"
+    ],
+    "genres": [
+      "Action"
+    ],
+    "languages": [],
+    "tools": [],
+    "description": "",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": null
+  },
+  {
+    "game_id": 2,
+    "title": "星原紀行",
+    "developer": "星砂遊戲",
+    "authors": [
+      {
+        "id": 2,
+        "name": "星砂遊戲"
+      }
+    ],
+    "price": 0,
+    "price_type": "pwyw",
+    "currency": "USD",
+    "rating": 4.3,
+    "rating_count": 131,
+    "platforms": [
+      "macOS",
+      "Linux"
+    ],
+    "tags": [
+      "Adventure",
+      "Platformer",
+      "Pixel Art"
+    ],
+    "genres": [
+      "Adventure"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索星原，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 1
+  },
+  {
+    "game_id": 3,
+    "title": "沙海紀行",
+    "developer": "月蝕製作",
+    "authors": [
+      {
+        "id": 3,
+        "name": "月蝕製作"
+      }
+    ],
+    "price": 8.99,
+    "price_type": "fixed",
+    "currency": "USD",
+    "rating": 3.5,
+    "rating_count": 134,
+    "platforms": [
+      "Linux",
+      "Web"
+    ],
+    "tags": [
+      "RPG",
+      "Pixel Art"
+    ],
+    "genres": [
+      "RPG"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索沙海，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 2
+  },
+  {
+    "game_id": 4,
+    "title": "鏡城紀行",
+    "developer": "青芽互動",
+    "authors": [
+      {
+        "id": 4,
+        "name": "青芽互動"
+      }
+    ],
+    "price": 14.99,
+    "price_type": "fixed",
+    "currency": "USD",
+    "rating": 4.6,
+    "rating_count": 8,
+    "platforms": [
+      "Web",
+      "Windows"
+    ],
+    "tags": [
+      "Horror",
+      "Adventure",
+      "Roguelike"
+    ],
+    "genres": [
+      "Horror"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索鏡城，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 3
+  },
+  {
+    "game_id": 5,
+    "title": "谷地紀行",
+    "developer": "青鳥工坊",
+    "authors": [
+      {
+        "id": 5,
+        "name": "青鳥工坊"
+      }
+    ],
+    "price": 19.99,
+    "price_type": "fixed",
+    "currency": "USD",
+    "rating": 3.8,
+    "rating_count": 146,
+    "platforms": [
+      "Windows",
+      "macOS"
+    ],
+    "tags": [
+      "Puzzle",
+      "Pixel Art"
+    ],
+    "genres": [
+      "Puzzle"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [],
+    "description": "探索谷地，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 4
+  },
+  {
+    "game_id": 6,
+    "title": "夢境紀行",
+    "developer": "岩脊工作室",
+    "authors": [
+      {
+        "id": 6,
+        "name": "岩脊工作室"
+      }
+    ],
+    "price": null,
+    "price_type": "unknown",
+    "currency": "USD",
+    "rating": 4.9,
+    "rating_count": 155,
+    "platforms": [
+      "macOS",
+      "Linux"
+    ],
+    "tags": [
+      "Platformer",
+      "Strategy",
+      "Pixel Art"
+    ],
+    "genres": [
+      "Platformer"
+    ],
+    "languages": [],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索夢境，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 5
+  },
+  {
+    "game_id": 7,
+    "title": "極夜紀行",
+    "developer": "琥珀像素",
+    "authors": [
+      {
+        "id": 7,
+        "name": "琥珀像素"
+      }
+    ],
+    "price": 0,
+    "price_type": "free",
+    "currency": "USD",
+    "rating": 4.1,
+    "rating_count": 11,
+    "platforms": [
+      "Linux",
+      "Web"
+    ],
+    "tags": [
+      "Simulation",
+      "Action",
+      "Roguelike"
+    ],
+    "genres": [
+      "Simulation"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索極夜，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 6
+  },
+  {
+    "game_id": 8,
+    "title": "深林紀行",
+    "developer": "紙舟工作室",
+    "authors": [
+      {
+        "id": 1,
+        "name": "紙舟工作室"
+      }
+    ],
+    "price": 0,
+    "price_type": "pwyw",
+    "currency": "USD",
+    "rating": 3.3,
+    "rating_count": 179,
+    "platforms": [
+      "Web",
+      "Windows"
+    ],
+    "tags": [
+      "Strategy",
+      "Horror",
+      "Pixel Art"
+    ],
+    "genres": [
+      "Strategy"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索深林，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 7
+  },
+  {
+    "game_id": 9,
+    "title": "雲島紀行",
+    "developer": "星砂遊戲",
+    "authors": [
+      {
+        "id": 2,
+        "name": "星砂遊戲"
+      },
+      {
+        "id": 8,
+        "name": "潮線協作社"
+      }
+    ],
+    "price": 14.99,
+    "price_type": "fixed",
+    "currency": "USD",
+    "rating": 4.4,
+    "rating_count": 194,
+    "platforms": [
+      "Windows",
+      "macOS"
+    ],
+    "tags": [
+      "Pixel Art",
+      "Simulation"
+    ],
+    "genres": [
+      "Pixel Art"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [],
+    "description": "探索雲島，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 8
+  },
+  {
+    "game_id": 10,
+    "title": "空庭紀行",
+    "developer": "月蝕製作",
+    "authors": [
+      {
+        "id": 3,
+        "name": "月蝕製作"
+      }
+    ],
+    "price": 19.99,
+    "price_type": "fixed",
+    "currency": "USD",
+    "rating": 3.6,
+    "rating_count": 14,
+    "platforms": [
+      "macOS",
+      "Linux"
+    ],
+    "tags": [
+      "Visual Novel",
+      "Roguelike"
+    ],
+    "genres": [
+      "Visual Novel"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 9
+  },
+  {
+    "game_id": 11,
+    "title": "月灣紀行",
+    "developer": "青芽互動",
+    "authors": [
+      {
+        "id": 4,
+        "name": "青芽互動"
+      }
+    ],
+    "price": 2.99,
+    "price_type": "fixed",
+    "currency": "USD",
+    "rating": 4.7,
+    "rating_count": 230,
+    "platforms": [
+      "Linux",
+      "Web"
+    ],
+    "tags": [
+      "Action",
+      "RPG",
+      "Pixel Art"
+    ],
+    "genres": [
+      "Action"
+    ],
+    "languages": [],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索月灣，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 10
+  },
+  {
+    "game_id": 12,
+    "title": "潮汐紀行",
+    "developer": "青鳥工坊",
+    "authors": [
+      {
+        "id": 5,
+        "name": "青鳥工坊"
+      }
+    ],
+    "price": null,
+    "price_type": "unknown",
+    "currency": "USD",
+    "rating": 3.9,
+    "rating_count": 251,
+    "platforms": [
+      "Web",
+      "Windows"
+    ],
+    "tags": [
+      "Adventure",
+      "Platformer",
+      "Pixel Art"
+    ],
+    "genres": [
+      "Adventure"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索潮汐，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 11
+  },
+  {
+    "game_id": 13,
+    "title": "霧港工坊",
+    "developer": "岩脊工作室",
+    "authors": [
+      {
+        "id": 6,
+        "name": "岩脊工作室"
+      }
+    ],
+    "price": 0,
+    "price_type": "free",
+    "currency": "USD",
+    "rating": 5,
+    "rating_count": 17,
+    "platforms": [
+      "Windows",
+      "macOS"
+    ],
+    "tags": [
+      "RPG",
+      "Pixel Art",
+      "Roguelike"
+    ],
+    "genres": [
+      "RPG"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [],
+    "description": "探索霧港，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 12
+  },
+  {
+    "game_id": 14,
+    "title": "星原工坊",
+    "developer": "琥珀像素",
+    "authors": [
+      {
+        "id": 7,
+        "name": "琥珀像素"
+      }
+    ],
+    "price": 0,
+    "price_type": "pwyw",
+    "currency": "USD",
+    "rating": null,
+    "rating_count": 0,
+    "platforms": [
+      "macOS",
+      "Linux"
+    ],
+    "tags": [
+      "Horror",
+      "Adventure",
+      "Pixel Art"
+    ],
+    "genres": [
+      "Horror"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索星原，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 13
+  },
+  {
+    "game_id": 15,
+    "title": "沙海工坊",
+    "developer": "紙舟工作室",
+    "authors": [
+      {
+        "id": 1,
+        "name": "紙舟工作室"
+      }
+    ],
+    "price": 19.99,
+    "price_type": "fixed",
+    "currency": "USD",
+    "rating": 3.4,
+    "rating_count": 326,
+    "platforms": [
+      "Linux",
+      "Web"
+    ],
+    "tags": [
+      "Puzzle",
+      "Pixel Art"
+    ],
+    "genres": [
+      "Puzzle"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索沙海，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 14
+  },
+  {
+    "game_id": 16,
+    "title": "鏡城工坊",
+    "developer": "星砂遊戲",
+    "authors": [
+      {
+        "id": 2,
+        "name": "星砂遊戲"
+      }
+    ],
+    "price": 2.99,
+    "price_type": "fixed",
+    "currency": "USD",
+    "rating": 4.5,
+    "rating_count": 20,
+    "platforms": [
+      "Web",
+      "Windows"
+    ],
+    "tags": [
+      "Platformer",
+      "Strategy",
+      "Roguelike"
+    ],
+    "genres": [
+      "Platformer"
+    ],
+    "languages": [],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索鏡城，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 15
+  },
+  {
+    "game_id": 17,
+    "title": "谷地工坊",
+    "developer": "月蝕製作",
+    "authors": [
+      {
+        "id": 3,
+        "name": "月蝕製作"
+      },
+      {
+        "id": 8,
+        "name": "潮線協作社"
+      }
+    ],
+    "price": 4.99,
+    "price_type": "fixed",
+    "currency": "USD",
+    "rating": 3.7,
+    "rating_count": 386,
+    "platforms": [
+      "Windows",
+      "macOS"
+    ],
+    "tags": [
+      "Simulation",
+      "Action",
+      "Pixel Art"
+    ],
+    "genres": [
+      "Simulation"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [],
+    "description": "探索谷地，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 16
+  },
+  {
+    "game_id": 18,
+    "title": "夢境工坊",
+    "developer": "青芽互動",
+    "authors": [
+      {
+        "id": 4,
+        "name": "青芽互動"
+      }
+    ],
+    "price": null,
+    "price_type": "unknown",
+    "currency": "USD",
+    "rating": 4.8,
+    "rating_count": 419,
+    "platforms": [
+      "macOS",
+      "Linux"
+    ],
+    "tags": [
+      "Strategy",
+      "Horror",
+      "Pixel Art"
+    ],
+    "genres": [
+      "Strategy"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索夢境，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 17
+  },
+  {
+    "game_id": 19,
+    "title": "極夜工坊",
+    "developer": "青鳥工坊",
+    "authors": [
+      {
+        "id": 5,
+        "name": "青鳥工坊"
+      }
+    ],
+    "price": 0,
+    "price_type": "free",
+    "currency": "USD",
+    "rating": 4,
+    "rating_count": 23,
+    "platforms": [
+      "Linux",
+      "Web"
+    ],
+    "tags": [
+      "Pixel Art",
+      "Simulation",
+      "Roguelike"
+    ],
+    "genres": [
+      "Pixel Art"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 18
+  },
+  {
+    "game_id": 20,
+    "title": "深林工坊",
+    "developer": "岩脊工作室",
+    "authors": [
+      {
+        "id": 6,
+        "name": "岩脊工作室"
+      }
+    ],
+    "price": 0,
+    "price_type": "pwyw",
+    "currency": "USD",
+    "rating": 3.2,
+    "rating_count": 491,
+    "platforms": [
+      "Web",
+      "Windows"
+    ],
+    "tags": [
+      "Visual Novel",
+      "Pixel Art"
+    ],
+    "genres": [
+      "Visual Novel"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索深林，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": null
+  },
+  {
+    "game_id": 21,
+    "title": "雲島工坊",
+    "developer": "琥珀像素",
+    "authors": [
+      {
+        "id": 7,
+        "name": "琥珀像素"
+      }
+    ],
+    "price": 2.99,
+    "price_type": "fixed",
+    "currency": "USD",
+    "rating": 4.3,
+    "rating_count": 530,
+    "platforms": [
+      "Windows",
+      "macOS"
+    ],
+    "tags": [
+      "Action",
+      "RPG",
+      "Pixel Art"
+    ],
+    "genres": [
+      "Action"
+    ],
+    "languages": [],
+    "tools": [],
+    "description": "探索雲島，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 20
+  },
+  {
+    "game_id": 22,
+    "title": "空庭工坊",
+    "developer": "紙舟工作室",
+    "authors": [
+      {
+        "id": 1,
+        "name": "紙舟工作室"
+      }
+    ],
+    "price": 4.99,
+    "price_type": "fixed",
+    "currency": "USD",
+    "rating": 3.5,
+    "rating_count": 26,
+    "platforms": [
+      "macOS",
+      "Linux"
+    ],
+    "tags": [
+      "Adventure",
+      "Platformer",
+      "Roguelike"
+    ],
+    "genres": [
+      "Adventure"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索空庭，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 21
+  },
+  {
+    "game_id": 23,
+    "title": "月灣工坊",
+    "developer": "星砂遊戲",
+    "authors": [
+      {
+        "id": 2,
+        "name": "星砂遊戲"
+      }
+    ],
+    "price": 8.99,
+    "price_type": "fixed",
+    "currency": "USD",
+    "rating": 4.6,
+    "rating_count": 614,
+    "platforms": [
+      "Linux",
+      "Web"
+    ],
+    "tags": [
+      "RPG",
+      "Pixel Art"
+    ],
+    "genres": [
+      "RPG"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索月灣，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 22
+  },
+  {
+    "game_id": 24,
+    "title": "潮汐工坊",
+    "developer": "月蝕製作",
+    "authors": [
+      {
+        "id": 3,
+        "name": "月蝕製作"
+      }
+    ],
+    "price": null,
+    "price_type": "unknown",
+    "currency": "USD",
+    "rating": 3.8,
+    "rating_count": 659,
+    "platforms": [
+      "Web",
+      "Windows"
+    ],
+    "tags": [
+      "Horror",
+      "Adventure",
+      "Pixel Art"
+    ],
+    "genres": [
+      "Horror"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索潮汐，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 23
+  },
+  {
+    "game_id": 25,
+    "title": "霧港守夜人",
+    "developer": "青芽互動",
+    "authors": [
+      {
+        "id": 4,
+        "name": "青芽互動"
+      },
+      {
+        "id": 8,
+        "name": "潮線協作社"
+      }
+    ],
+    "price": 0,
+    "price_type": "free",
+    "currency": "USD",
+    "rating": 4.9,
+    "rating_count": 29,
+    "platforms": [
+      "Windows",
+      "macOS"
+    ],
+    "tags": [
+      "Puzzle",
+      "Roguelike"
+    ],
+    "genres": [
+      "Puzzle"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [],
+    "description": "探索霧港，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 24
+  },
+  {
+    "game_id": 26,
+    "title": "星原守夜人",
+    "developer": "青鳥工坊",
+    "authors": [
+      {
+        "id": 5,
+        "name": "青鳥工坊"
+      }
+    ],
+    "price": 0,
+    "price_type": "pwyw",
+    "currency": "USD",
+    "rating": 4.1,
+    "rating_count": 755,
+    "platforms": [
+      "macOS",
+      "Linux"
+    ],
+    "tags": [
+      "Platformer",
+      "Strategy",
+      "Pixel Art"
+    ],
+    "genres": [
+      "Platformer"
+    ],
+    "languages": [],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索星原，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 25
+  },
+  {
+    "game_id": 27,
+    "title": "沙海守夜人",
+    "developer": "岩脊工作室",
+    "authors": [
+      {
+        "id": 6,
+        "name": "岩脊工作室"
+      }
+    ],
+    "price": 4.99,
+    "price_type": "fixed",
+    "currency": "USD",
+    "rating": null,
+    "rating_count": 0,
+    "platforms": [
+      "Linux",
+      "Web"
+    ],
+    "tags": [
+      "Simulation",
+      "Action",
+      "Pixel Art"
+    ],
+    "genres": [
+      "Simulation"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索沙海，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 26
+  },
+  {
+    "game_id": 28,
+    "title": "鏡城守夜人",
+    "developer": "琥珀像素",
+    "authors": [
+      {
+        "id": 7,
+        "name": "琥珀像素"
+      }
+    ],
+    "price": 8.99,
+    "price_type": "fixed",
+    "currency": "USD",
+    "rating": 4.4,
+    "rating_count": 32,
+    "platforms": [
+      "Web",
+      "Windows"
+    ],
+    "tags": [
+      "Strategy",
+      "Horror",
+      "Roguelike"
+    ],
+    "genres": [
+      "Strategy"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 27
+  },
+  {
+    "game_id": 29,
+    "title": "谷地守夜人",
+    "developer": "紙舟工作室",
+    "authors": [
+      {
+        "id": 1,
+        "name": "紙舟工作室"
+      }
+    ],
+    "price": 14.99,
+    "price_type": "fixed",
+    "currency": "USD",
+    "rating": 3.6,
+    "rating_count": 914,
+    "platforms": [
+      "Windows",
+      "macOS"
+    ],
+    "tags": [
+      "Pixel Art",
+      "Simulation"
+    ],
+    "genres": [
+      "Pixel Art"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [],
+    "description": "探索谷地，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 28
+  },
+  {
+    "game_id": 30,
+    "title": "夢境守夜人",
+    "developer": "星砂遊戲",
+    "authors": [
+      {
+        "id": 2,
+        "name": "星砂遊戲"
+      }
+    ],
+    "price": null,
+    "price_type": "unknown",
+    "currency": "USD",
+    "rating": 4.7,
+    "rating_count": 971,
+    "platforms": [
+      "macOS",
+      "Linux"
+    ],
+    "tags": [
+      "Visual Novel",
+      "Pixel Art"
+    ],
+    "genres": [
+      "Visual Novel"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索夢境，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 29
+  },
+  {
+    "game_id": 31,
+    "title": "極夜守夜人",
+    "developer": "月蝕製作",
+    "authors": [
+      {
+        "id": 3,
+        "name": "月蝕製作"
+      }
+    ],
+    "price": 0,
+    "price_type": "free",
+    "currency": "USD",
+    "rating": 3.9,
+    "rating_count": 35,
+    "platforms": [
+      "Linux",
+      "Web"
+    ],
+    "tags": [
+      "Action",
+      "RPG",
+      "Roguelike"
+    ],
+    "genres": [
+      "Action"
+    ],
+    "languages": [],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索極夜，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 30
+  },
+  {
+    "game_id": 32,
+    "title": "深林守夜人",
+    "developer": "青芽互動",
+    "authors": [
+      {
+        "id": 4,
+        "name": "青芽互動"
+      }
+    ],
+    "price": 0,
+    "price_type": "pwyw",
+    "currency": "USD",
+    "rating": 5,
+    "rating_count": 1091,
+    "platforms": [
+      "Web",
+      "Windows"
+    ],
+    "tags": [
+      "Adventure",
+      "Platformer",
+      "Pixel Art"
+    ],
+    "genres": [
+      "Adventure"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索深林，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 31
+  },
+  {
+    "game_id": 33,
+    "title": "雲島守夜人",
+    "developer": "青鳥工坊",
+    "authors": [
+      {
+        "id": 5,
+        "name": "青鳥工坊"
+      },
+      {
+        "id": 8,
+        "name": "潮線協作社"
+      }
+    ],
+    "price": 8.99,
+    "price_type": "fixed",
+    "currency": "USD",
+    "rating": 4.2,
+    "rating_count": 1154,
+    "platforms": [
+      "Windows",
+      "macOS"
+    ],
+    "tags": [
+      "RPG",
+      "Pixel Art"
+    ],
+    "genres": [
+      "RPG"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [],
+    "description": "探索雲島，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 32
+  },
+  {
+    "game_id": 34,
+    "title": "空庭守夜人",
+    "developer": "岩脊工作室",
+    "authors": [
+      {
+        "id": 6,
+        "name": "岩脊工作室"
+      }
+    ],
+    "price": 14.99,
+    "price_type": "fixed",
+    "currency": "USD",
+    "rating": 3.4,
+    "rating_count": 38,
+    "platforms": [
+      "macOS",
+      "Linux"
+    ],
+    "tags": [
+      "Horror",
+      "Adventure",
+      "Roguelike"
+    ],
+    "genres": [
+      "Horror"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索空庭，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 33
+  },
+  {
+    "game_id": 35,
+    "title": "月灣守夜人",
+    "developer": "琥珀像素",
+    "authors": [
+      {
+        "id": 7,
+        "name": "琥珀像素"
+      }
+    ],
+    "price": 19.99,
+    "price_type": "fixed",
+    "currency": "EUR",
+    "rating": 4.5,
+    "rating_count": 1286,
+    "platforms": [
+      "Linux",
+      "Web"
+    ],
+    "tags": [
+      "Puzzle",
+      "Pixel Art"
+    ],
+    "genres": [
+      "Puzzle"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索月灣，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 34
+  },
+  {
+    "game_id": 36,
+    "title": "潮汐守夜人",
+    "developer": "紙舟工作室",
+    "authors": [
+      {
+        "id": 1,
+        "name": "紙舟工作室"
+      }
+    ],
+    "price": null,
+    "price_type": "unknown",
+    "currency": "USD",
+    "rating": 3.7,
+    "rating_count": 1355,
+    "platforms": [
+      "Web",
+      "Windows"
+    ],
+    "tags": [
+      "Platformer",
+      "Strategy",
+      "Pixel Art"
+    ],
+    "genres": [
+      "Platformer"
+    ],
+    "languages": [],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索潮汐，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 35
+  },
+  {
+    "game_id": 37,
+    "title": "霧港迷宮",
+    "developer": "星砂遊戲",
+    "authors": [
+      {
+        "id": 2,
+        "name": "星砂遊戲"
+      }
+    ],
+    "price": 0,
+    "price_type": "free",
+    "currency": "USD",
+    "rating": 4.8,
+    "rating_count": 41,
+    "platforms": [
+      "Windows",
+      "macOS"
+    ],
+    "tags": [
+      "Simulation",
+      "Action",
+      "Roguelike"
+    ],
+    "genres": [
+      "Simulation"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [],
+    "description": "",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 36
+  },
+  {
+    "game_id": 38,
+    "title": "星原迷宮",
+    "developer": "月蝕製作",
+    "authors": [
+      {
+        "id": 3,
+        "name": "月蝕製作"
+      }
+    ],
+    "price": 0,
+    "price_type": "pwyw",
+    "currency": "USD",
+    "rating": 4,
+    "rating_count": 1499,
+    "platforms": [
+      "macOS",
+      "Linux"
+    ],
+    "tags": [
+      "Strategy",
+      "Horror",
+      "Pixel Art"
+    ],
+    "genres": [
+      "Strategy"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索星原，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 37
+  },
+  {
+    "game_id": 39,
+    "title": "沙海迷宮",
+    "developer": "青芽互動",
+    "authors": [
+      {
+        "id": 4,
+        "name": "青芽互動"
+      }
+    ],
+    "price": 14.99,
+    "price_type": "fixed",
+    "currency": "USD",
+    "rating": 3.2,
+    "rating_count": 1574,
+    "platforms": [
+      "Linux",
+      "Web"
+    ],
+    "tags": [
+      "Pixel Art",
+      "Simulation"
+    ],
+    "genres": [
+      "Pixel Art"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索沙海，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": null
+  },
+  {
+    "game_id": 40,
+    "title": "鏡城迷宮",
+    "developer": "青鳥工坊",
+    "authors": [
+      {
+        "id": 5,
+        "name": "青鳥工坊"
+      }
+    ],
+    "price": 19.99,
+    "price_type": "fixed",
+    "currency": "USD",
+    "rating": null,
+    "rating_count": 0,
+    "platforms": [
+      "Web",
+      "Windows"
+    ],
+    "tags": [
+      "Visual Novel",
+      "Roguelike"
+    ],
+    "genres": [
+      "Visual Novel"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索鏡城，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 39
+  },
+  {
+    "game_id": 41,
+    "title": "谷地迷宮",
+    "developer": "岩脊工作室",
+    "authors": [
+      {
+        "id": 6,
+        "name": "岩脊工作室"
+      },
+      {
+        "id": 8,
+        "name": "潮線協作社"
+      }
+    ],
+    "price": 2.99,
+    "price_type": "fixed",
+    "currency": "USD",
+    "rating": 3.5,
+    "rating_count": 1730,
+    "platforms": [
+      "Windows",
+      "macOS"
+    ],
+    "tags": [
+      "Action",
+      "RPG",
+      "Pixel Art"
+    ],
+    "genres": [
+      "Action"
+    ],
+    "languages": [],
+    "tools": [],
+    "description": "探索谷地，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 40
+  },
+  {
+    "game_id": 42,
+    "title": "夢境迷宮",
+    "developer": "琥珀像素",
+    "authors": [
+      {
+        "id": 7,
+        "name": "琥珀像素"
+      }
+    ],
+    "price": null,
+    "price_type": "unknown",
+    "currency": "USD",
+    "rating": 4.6,
+    "rating_count": 1811,
+    "platforms": [
+      "macOS",
+      "Linux"
+    ],
+    "tags": [
+      "Adventure",
+      "Platformer",
+      "Pixel Art"
+    ],
+    "genres": [
+      "Adventure"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索夢境，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 41
+  },
+  {
+    "game_id": 43,
+    "title": "極夜迷宮",
+    "developer": "紙舟工作室",
+    "authors": [
+      {
+        "id": 1,
+        "name": "紙舟工作室"
+      }
+    ],
+    "price": 0,
+    "price_type": "free",
+    "currency": "USD",
+    "rating": 3.8,
+    "rating_count": 47,
+    "platforms": [
+      "Linux",
+      "Web"
+    ],
+    "tags": [
+      "RPG",
+      "Pixel Art",
+      "Roguelike"
+    ],
+    "genres": [
+      "RPG"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索極夜，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 42
+  },
+  {
+    "game_id": 44,
+    "title": "深林迷宮",
+    "developer": "星砂遊戲",
+    "authors": [
+      {
+        "id": 2,
+        "name": "星砂遊戲"
+      }
+    ],
+    "price": 0,
+    "price_type": "pwyw",
+    "currency": "USD",
+    "rating": 4.9,
+    "rating_count": 1979,
+    "platforms": [
+      "Web",
+      "Windows"
+    ],
+    "tags": [
+      "Horror",
+      "Adventure",
+      "Pixel Art"
+    ],
+    "genres": [
+      "Horror"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索深林，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 43
+  },
+  {
+    "game_id": 45,
+    "title": "雲島迷宮",
+    "developer": "月蝕製作",
+    "authors": [
+      {
+        "id": 3,
+        "name": "月蝕製作"
+      }
+    ],
+    "price": 19.99,
+    "price_type": "fixed",
+    "currency": "USD",
+    "rating": 4.1,
+    "rating_count": 2066,
+    "platforms": [
+      "Windows",
+      "macOS"
+    ],
+    "tags": [
+      "Puzzle",
+      "Pixel Art"
+    ],
+    "genres": [
+      "Puzzle"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [],
+    "description": "探索雲島，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 44
+  },
+  {
+    "game_id": 46,
+    "title": "空庭迷宮",
+    "developer": "青芽互動",
+    "authors": [
+      {
+        "id": 4,
+        "name": "青芽互動"
+      }
+    ],
+    "price": 2.99,
+    "price_type": "fixed",
+    "currency": "USD",
+    "rating": 3.3,
+    "rating_count": 50,
+    "platforms": [
+      "macOS",
+      "Linux"
+    ],
+    "tags": [
+      "Platformer",
+      "Strategy",
+      "Roguelike"
+    ],
+    "genres": [
+      "Platformer"
+    ],
+    "languages": [],
+    "tools": [
+      "Godot"
+    ],
+    "description": "",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 45
+  },
+  {
+    "game_id": 47,
+    "title": "月灣迷宮",
+    "developer": "青鳥工坊",
+    "authors": [
+      {
+        "id": 5,
+        "name": "青鳥工坊"
+      }
+    ],
+    "price": 4.99,
+    "price_type": "fixed",
+    "currency": "USD",
+    "rating": 4.4,
+    "rating_count": 2246,
+    "platforms": [
+      "Linux",
+      "Web"
+    ],
+    "tags": [
+      "Simulation",
+      "Action",
+      "Pixel Art"
+    ],
+    "genres": [
+      "Simulation"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索月灣，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 46
+  },
+  {
+    "game_id": 48,
+    "title": "潮汐迷宮",
+    "developer": "岩脊工作室",
+    "authors": [
+      {
+        "id": 6,
+        "name": "岩脊工作室"
+      }
+    ],
+    "price": null,
+    "price_type": "unknown",
+    "currency": "USD",
+    "rating": 3.6,
+    "rating_count": 2339,
+    "platforms": [
+      "Web",
+      "Windows"
+    ],
+    "tags": [
+      "Strategy",
+      "Horror",
+      "Pixel Art"
+    ],
+    "genres": [
+      "Strategy"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索潮汐，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 47
+  },
+  {
+    "game_id": 49,
+    "title": "霧港傳說",
+    "developer": "琥珀像素",
+    "authors": [
+      {
+        "id": 7,
+        "name": "琥珀像素"
+      },
+      {
+        "id": 8,
+        "name": "潮線協作社"
+      }
+    ],
+    "price": 0,
+    "price_type": "free",
+    "currency": "USD",
+    "rating": 4.7,
+    "rating_count": 53,
+    "platforms": [
+      "Windows",
+      "macOS"
+    ],
+    "tags": [
+      "Pixel Art",
+      "Simulation",
+      "Roguelike"
+    ],
+    "genres": [
+      "Pixel Art"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [],
+    "description": "探索霧港，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 48
+  },
+  {
+    "game_id": 50,
+    "title": "星原傳說",
+    "developer": "紙舟工作室",
+    "authors": [
+      {
+        "id": 1,
+        "name": "紙舟工作室"
+      }
+    ],
+    "price": 0,
+    "price_type": "pwyw",
+    "currency": "USD",
+    "rating": 3.9,
+    "rating_count": 2531,
+    "platforms": [
+      "macOS",
+      "Linux"
+    ],
+    "tags": [
+      "Visual Novel",
+      "Pixel Art"
+    ],
+    "genres": [
+      "Visual Novel"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索星原，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 49
+  },
+  {
+    "game_id": 51,
+    "title": "沙海傳說",
+    "developer": "星砂遊戲",
+    "authors": [
+      {
+        "id": 2,
+        "name": "星砂遊戲"
+      }
+    ],
+    "price": 2.99,
+    "price_type": "fixed",
+    "currency": "USD",
+    "rating": 5,
+    "rating_count": 2630,
+    "platforms": [
+      "Linux",
+      "Web"
+    ],
+    "tags": [
+      "Action",
+      "RPG",
+      "Pixel Art"
+    ],
+    "genres": [
+      "Action"
+    ],
+    "languages": [],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索沙海，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 50
+  },
+  {
+    "game_id": 52,
+    "title": "鏡城傳說",
+    "developer": "月蝕製作",
+    "authors": [
+      {
+        "id": 3,
+        "name": "月蝕製作"
+      }
+    ],
+    "price": 4.99,
+    "price_type": "fixed",
+    "currency": "EUR",
+    "rating": 4.2,
+    "rating_count": 56,
+    "platforms": [
+      "Web",
+      "Windows"
+    ],
+    "tags": [
+      "Adventure",
+      "Platformer",
+      "Roguelike"
+    ],
+    "genres": [
+      "Adventure"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索鏡城，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 51
+  },
+  {
+    "game_id": 53,
+    "title": "谷地傳說",
+    "developer": "青芽互動",
+    "authors": [
+      {
+        "id": 4,
+        "name": "青芽互動"
+      }
+    ],
+    "price": 8.99,
+    "price_type": "fixed",
+    "currency": "USD",
+    "rating": null,
+    "rating_count": 0,
+    "platforms": [
+      "Windows",
+      "macOS"
+    ],
+    "tags": [
+      "RPG",
+      "Pixel Art"
+    ],
+    "genres": [
+      "RPG"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [],
+    "description": "探索谷地，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 52
+  },
+  {
+    "game_id": 54,
+    "title": "夢境傳說",
+    "developer": "青鳥工坊",
+    "authors": [
+      {
+        "id": 5,
+        "name": "青鳥工坊"
+      }
+    ],
+    "price": null,
+    "price_type": "unknown",
+    "currency": "USD",
+    "rating": 4.5,
+    "rating_count": 2939,
+    "platforms": [
+      "macOS",
+      "Linux"
+    ],
+    "tags": [
+      "Horror",
+      "Adventure",
+      "Pixel Art"
+    ],
+    "genres": [
+      "Horror"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索夢境，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 53
+  },
+  {
+    "game_id": 55,
+    "title": "極夜傳說",
+    "developer": "岩脊工作室",
+    "authors": [
+      {
+        "id": 6,
+        "name": "岩脊工作室"
+      }
+    ],
+    "price": 0,
+    "price_type": "free",
+    "currency": "USD",
+    "rating": 3.7,
+    "rating_count": 59,
+    "platforms": [
+      "Linux",
+      "Web"
+    ],
+    "tags": [
+      "Puzzle",
+      "Roguelike"
+    ],
+    "genres": [
+      "Puzzle"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 54
+  },
+  {
+    "game_id": 56,
+    "title": "深林傳說",
+    "developer": "琥珀像素",
+    "authors": [
+      {
+        "id": 7,
+        "name": "琥珀像素"
+      }
+    ],
+    "price": 0,
+    "price_type": "pwyw",
+    "currency": "USD",
+    "rating": 4.8,
+    "rating_count": 3155,
+    "platforms": [
+      "Web",
+      "Windows"
+    ],
+    "tags": [
+      "Platformer",
+      "Strategy",
+      "Pixel Art"
+    ],
+    "genres": [
+      "Platformer"
+    ],
+    "languages": [],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索深林，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 55
+  },
+  {
+    "game_id": 57,
+    "title": "雲島傳說",
+    "developer": "紙舟工作室",
+    "authors": [
+      {
+        "id": 1,
+        "name": "紙舟工作室"
+      },
+      {
+        "id": 8,
+        "name": "潮線協作社"
+      }
+    ],
+    "price": 4.99,
+    "price_type": "fixed",
+    "currency": "USD",
+    "rating": 4,
+    "rating_count": 3266,
+    "platforms": [
+      "Windows",
+      "macOS"
+    ],
+    "tags": [
+      "Simulation",
+      "Action",
+      "Pixel Art"
+    ],
+    "genres": [
+      "Simulation"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [],
+    "description": "探索雲島，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 56
+  },
+  {
+    "game_id": 58,
+    "title": "空庭傳說",
+    "developer": "星砂遊戲",
+    "authors": [
+      {
+        "id": 2,
+        "name": "星砂遊戲"
+      }
+    ],
+    "price": 8.99,
+    "price_type": "fixed",
+    "currency": "USD",
+    "rating": 3.2,
+    "rating_count": 62,
+    "platforms": [
+      "macOS",
+      "Linux"
+    ],
+    "tags": [
+      "Strategy",
+      "Horror",
+      "Roguelike"
+    ],
+    "genres": [
+      "Strategy"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索空庭，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": null
+  },
+  {
+    "game_id": 59,
+    "title": "月灣傳說",
+    "developer": "月蝕製作",
+    "authors": [
+      {
+        "id": 3,
+        "name": "月蝕製作"
+      }
+    ],
+    "price": 14.99,
+    "price_type": "fixed",
+    "currency": "USD",
+    "rating": 4.3,
+    "rating_count": 3494,
+    "platforms": [
+      "Linux",
+      "Web"
+    ],
+    "tags": [
+      "Pixel Art",
+      "Simulation"
+    ],
+    "genres": [
+      "Pixel Art"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索月灣，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 58
+  },
+  {
+    "game_id": 60,
+    "title": "潮汐傳說",
+    "developer": "青芽互動",
+    "authors": [
+      {
+        "id": 4,
+        "name": "青芽互動"
+      }
+    ],
+    "price": null,
+    "price_type": "unknown",
+    "currency": "USD",
+    "rating": 3.5,
+    "rating_count": 3611,
+    "platforms": [
+      "Web",
+      "Windows"
+    ],
+    "tags": [
+      "Visual Novel",
+      "Pixel Art"
+    ],
+    "genres": [
+      "Visual Novel"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索潮汐，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 59
+  },
+  {
+    "game_id": 61,
+    "title": "霧港信使",
+    "developer": "青鳥工坊",
+    "authors": [
+      {
+        "id": 5,
+        "name": "青鳥工坊"
+      }
+    ],
+    "price": 0,
+    "price_type": "free",
+    "currency": "USD",
+    "rating": 4.6,
+    "rating_count": 65,
+    "platforms": [
+      "Windows",
+      "macOS"
+    ],
+    "tags": [
+      "Action",
+      "RPG",
+      "Roguelike"
+    ],
+    "genres": [
+      "Action"
+    ],
+    "languages": [],
+    "tools": [],
+    "description": "探索霧港，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 60
+  },
+  {
+    "game_id": 62,
+    "title": "星原信使",
+    "developer": "岩脊工作室",
+    "authors": [
+      {
+        "id": 6,
+        "name": "岩脊工作室"
+      }
+    ],
+    "price": 0,
+    "price_type": "pwyw",
+    "currency": "USD",
+    "rating": 3.8,
+    "rating_count": 3851,
+    "platforms": [
+      "macOS",
+      "Linux"
+    ],
+    "tags": [
+      "Adventure",
+      "Platformer",
+      "Pixel Art"
+    ],
+    "genres": [
+      "Adventure"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索星原，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 61
+  },
+  {
+    "game_id": 63,
+    "title": "沙海信使",
+    "developer": "琥珀像素",
+    "authors": [
+      {
+        "id": 7,
+        "name": "琥珀像素"
+      }
+    ],
+    "price": 8.99,
+    "price_type": "fixed",
+    "currency": "USD",
+    "rating": 4.9,
+    "rating_count": 3974,
+    "platforms": [
+      "Linux",
+      "Web"
+    ],
+    "tags": [
+      "RPG",
+      "Pixel Art"
+    ],
+    "genres": [
+      "RPG"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索沙海，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 62
+  },
+  {
+    "game_id": 64,
+    "title": "鏡城信使",
+    "developer": "紙舟工作室",
+    "authors": [
+      {
+        "id": 1,
+        "name": "紙舟工作室"
+      }
+    ],
+    "price": 14.99,
+    "price_type": "fixed",
+    "currency": "USD",
+    "rating": 4.1,
+    "rating_count": 68,
+    "platforms": [
+      "Web",
+      "Windows"
+    ],
+    "tags": [
+      "Horror",
+      "Adventure",
+      "Roguelike"
+    ],
+    "genres": [
+      "Horror"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 63
+  },
+  {
+    "game_id": 65,
+    "title": "谷地信使",
+    "developer": "星砂遊戲",
+    "authors": [
+      {
+        "id": 2,
+        "name": "星砂遊戲"
+      },
+      {
+        "id": 8,
+        "name": "潮線協作社"
+      }
+    ],
+    "price": 19.99,
+    "price_type": "fixed",
+    "currency": "USD",
+    "rating": 3.3,
+    "rating_count": 4226,
+    "platforms": [
+      "Windows",
+      "macOS"
+    ],
+    "tags": [
+      "Puzzle",
+      "Pixel Art"
+    ],
+    "genres": [
+      "Puzzle"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [],
+    "description": "探索谷地，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 64
+  },
+  {
+    "game_id": 66,
+    "title": "夢境信使",
+    "developer": "月蝕製作",
+    "authors": [
+      {
+        "id": 3,
+        "name": "月蝕製作"
+      }
+    ],
+    "price": null,
+    "price_type": "unknown",
+    "currency": "USD",
+    "rating": null,
+    "rating_count": 0,
+    "platforms": [
+      "macOS",
+      "Linux"
+    ],
+    "tags": [
+      "Platformer",
+      "Strategy",
+      "Pixel Art"
+    ],
+    "genres": [
+      "Platformer"
+    ],
+    "languages": [],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索夢境，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 65
+  },
+  {
+    "game_id": 67,
+    "title": "極夜信使",
+    "developer": "青芽互動",
+    "authors": [
+      {
+        "id": 4,
+        "name": "青芽互動"
+      }
+    ],
+    "price": 0,
+    "price_type": "free",
+    "currency": "USD",
+    "rating": 3.6,
+    "rating_count": 71,
+    "platforms": [
+      "Linux",
+      "Web"
+    ],
+    "tags": [
+      "Simulation",
+      "Action",
+      "Roguelike"
+    ],
+    "genres": [
+      "Simulation"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索極夜，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 66
+  },
+  {
+    "game_id": 68,
+    "title": "深林信使",
+    "developer": "青鳥工坊",
+    "authors": [
+      {
+        "id": 5,
+        "name": "青鳥工坊"
+      }
+    ],
+    "price": 0,
+    "price_type": "pwyw",
+    "currency": "USD",
+    "rating": 4.7,
+    "rating_count": 4619,
+    "platforms": [
+      "Web",
+      "Windows"
+    ],
+    "tags": [
+      "Strategy",
+      "Horror",
+      "Pixel Art"
+    ],
+    "genres": [
+      "Strategy"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索深林，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 67
+  },
+  {
+    "game_id": 69,
+    "title": "雲島信使",
+    "developer": "岩脊工作室",
+    "authors": [
+      {
+        "id": 6,
+        "name": "岩脊工作室"
+      }
+    ],
+    "price": 14.99,
+    "price_type": "fixed",
+    "currency": "EUR",
+    "rating": 3.9,
+    "rating_count": 4754,
+    "platforms": [
+      "Windows",
+      "macOS"
+    ],
+    "tags": [
+      "Pixel Art",
+      "Simulation"
+    ],
+    "genres": [
+      "Pixel Art"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [],
+    "description": "探索雲島，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 68
+  },
+  {
+    "game_id": 70,
+    "title": "空庭信使",
+    "developer": "琥珀像素",
+    "authors": [
+      {
+        "id": 7,
+        "name": "琥珀像素"
+      }
+    ],
+    "price": 19.99,
+    "price_type": "fixed",
+    "currency": "USD",
+    "rating": 5,
+    "rating_count": 74,
+    "platforms": [
+      "macOS",
+      "Linux"
+    ],
+    "tags": [
+      "Visual Novel",
+      "Roguelike"
+    ],
+    "genres": [
+      "Visual Novel"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索空庭，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 69
+  },
+  {
+    "game_id": 71,
+    "title": "月灣信使",
+    "developer": "紙舟工作室",
+    "authors": [
+      {
+        "id": 1,
+        "name": "紙舟工作室"
+      }
+    ],
+    "price": 2.99,
+    "price_type": "fixed",
+    "currency": "USD",
+    "rating": 4.2,
+    "rating_count": 5030,
+    "platforms": [
+      "Linux",
+      "Web"
+    ],
+    "tags": [
+      "Action",
+      "RPG",
+      "Pixel Art"
+    ],
+    "genres": [
+      "Action"
+    ],
+    "languages": [],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索月灣，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 70
+  },
+  {
+    "game_id": 72,
+    "title": "潮汐信使",
+    "developer": "星砂遊戲",
+    "authors": [
+      {
+        "id": 2,
+        "name": "星砂遊戲"
+      }
+    ],
+    "price": null,
+    "price_type": "unknown",
+    "currency": "USD",
+    "rating": 3.4,
+    "rating_count": 5171,
+    "platforms": [
+      "Web",
+      "Windows"
+    ],
+    "tags": [
+      "Adventure",
+      "Platformer",
+      "Pixel Art"
+    ],
+    "genres": [
+      "Adventure"
+    ],
+    "languages": [
+      "繁體中文",
+      "English"
+    ],
+    "tools": [
+      "Godot"
+    ],
+    "description": "探索潮汐，並解開像素世界留下的線索。此遊戲為虛構展示資料。",
+    "game_url": null,
+    "is_collected": false,
+    "is_followed": false,
+    "cover_index": 71
+  }
+]

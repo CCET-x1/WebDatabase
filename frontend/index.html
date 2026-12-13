@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="itch.io 獨立遊戲數據爬取與分析系統 - 遊戲搜尋、數據視覺化、個人收藏追蹤">
+    <title>itch.io 獨立遊戲數據分析系統</title>
+    <!-- 樣式和圖表由本站提供，啟動不依賴 CDN。 -->
+    <link rel="stylesheet" href="./assets/vendor/tailwind-3.4.17.css">
+    <!-- 自訂樣式 -->
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+</head>
+<body class="bg-bg-primary text-text-primary min-h-screen">
+    <!-- 頂部導覽列 -->
+    <nav class="navbar sticky top-0 z-50" role="navigation" aria-label="主導覽列">
+        <div class="page-shell">
+            <h1 class="brand-name"><img class="brand-logo" src="./favicon.svg" width="32" height="32" alt=""> itch.io 獨立遊戲數據系統</h1>
+            <div class="nav-layout">
+                <!-- 中間：分頁切換 -->
+                <div class="nav-tabs" role="tablist" aria-label="主要功能分頁">
+                    <button role="tab" id="tab-btn-search" class="tab-btn px-4 py-2 rounded-md text-sm font-medium transition-all duration-200" data-tab="search" aria-selected="true">
+                        遊戲搜尋與篩選
+                    </button>
+                    <button role="tab" id="tab-btn-dashboard" class="tab-btn px-4 py-2 rounded-md text-sm font-medium transition-all duration-200" data-tab="dashboard" aria-selected="false">
+                        數據視覺化儀表板
+                    </button>
+                    <button role="tab" id="tab-btn-collection" class="tab-btn px-4 py-2 rounded-md text-sm font-medium transition-all duration-200" data-tab="collection" aria-selected="false">
+                        個人收藏與追蹤
+                    </button>
+                </div>
+
+                <!-- 右側：全域搜尋與使用者切換 -->
+                <div class="nav-tools">
+                    <!-- 全域關鍵字即時搜尋框 -->
+                    <div class="relative">
+                        <label for="global-search" class="sr-only">全域遊戲搜尋</label>
+                        <input type="search" id="global-search" list="game-suggestions" autocomplete="off" placeholder="搜尋遊戲名稱或開發者..." 
+                               class="search-input w-64 pl-3 pr-10 py-2 rounded-lg bg-bg-secondary border border-border-primary text-text-primary placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-neon-cyan/50 focus:border-transparent transition-all"
+                               aria-label="全域遊戲搜尋">
+                        <datalist id="game-suggestions"></datalist>
+                        <svg class="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+
+                    <button id="clear-search" class="btn-secondary" type="button" aria-label="清除搜尋">清除</button>
+                    <!-- 模擬登入使用者切換選單 -->
+                    <div class="relative">
+                        <button id="user-menu-btn" hidden class="flex items-center gap-2 px-3 py-2 rounded-lg bg-card-bg border border-border-primary hover:border-neon-cyan/50 transition-colors" aria-expanded="false" aria-haspopup="true" aria-label="使用者選單">
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-neon-cyan to-neon-orange flex items-center justify-center text-bg-primary font-bold text-sm" id="user-avatar">
+                                U1
+                            </div>
+                            <span class="user-display-name" id="user-name">使用者 1</span>
+                            <svg class="w-4 h-4 text-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div id="user-dropdown" hidden class="user-dropdown absolute right-0 mt-2 w-48 bg-card-bg border border-border-primary rounded-lg shadow-xl opacity-0 invisible transform translate-y-2 transition-all duration-200 z-50">
+                            <div class="py-1">
+                                <div class="px-4 py-2 border-b border-border-primary">
+                                    <p class="text-xs text-text-muted">切換模擬使用者</p>
+                                </div>
+                                <button class="user-option w-full text-left px-4 py-2 text-sm text-text-primary hover:bg-neon-cyan/10 hover:text-neon-cyan transition-colors" data-user-id="1" data-user-name="使用者 1">
+                                    使用者 1（資深玩家）
+                                </button>
+                                <button class="user-option w-full text-left px-4 py-2 text-sm text-text-primary hover:bg-neon-cyan/10 hover:text-neon-cyan transition-colors" data-user-id="2" data-user-name="使用者 2">
+                                    使用者 2（獨立遊戲開發者）
+                                </button>
+                                <button class="user-option w-full text-left px-4 py-2 text-sm text-text-primary hover:bg-neon-cyan/10 hover:text-neon-cyan transition-colors" data-user-id="3" data-user-name="使用者 3">
+                                    使用者 3（新手玩家）
+                                </button>
+                                <button id="header-demo-logout" class="user-option w-full text-left px-4 py-2 text-sm" type="button">登出展示帳號</button>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="open-auth" class="btn-secondary" type="button">登入／註冊</button>
+                    <button id="connection-status" class="btn-secondary connection-status" type="button">● 啟動中</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要內容區 -->
+    <main class="min-h-screen" id="main-content" role="main">
+        <div id="startup-notice" class="connection-notice" role="status" hidden>
+            <p id="startup-message"></p>
+            <a class="btn-secondary" href="./">重新載入首頁</a>
+        </div>
+        <!-- Tab 1: 遊戲搜尋與篩選 -->
+        <div id="connection-notice" class="connection-notice" hidden role="status">
+            <span id="connection-message"></span>
+            <button id="retry-data" type="button" class="btn-secondary" hidden>重新載入</button>
+            <button id="use-mock" class="btn-secondary" type="button">使用 Mock 展示</button>
+        </div>
+        <dialog id="connection-dialog" aria-labelledby="connection-title">
+            <form id="connection-form">
+                <h2 id="connection-title">API 連線設定</h2>
+                <label for="connection-mode">資料來源</label>
+                <select id="connection-mode" class="select-input">
+                    <option value="mock">Mock 展示模式</option>
+                    <option value="live">Live API</option>
+                    <option value="auto">Auto（唯讀連線失敗時使用展示資料）</option>
+                </select>
+                <label for="connection-url">API Base URL</label>
+                <input id="connection-url" class="select-input" type="url" required placeholder="https://example.com">
+                <p>公開展示請使用 HTTPS 後端，網址尾端省略 /api。</p>
+                <p id="connection-error" role="alert"></p>
+                <p id="health-result" role="status"></p>
+                <div class="dialog-actions">
+                    <button id="test-connection" class="btn-secondary" type="button">測試連線</button>
+                    <button id="reset-connection" class="btn-secondary" type="button">恢復預設</button>
+                    <button id="close-connection" class="btn-secondary" type="button">取消</button>
+                    <button class="btn-primary" type="submit">儲存並套用</button>
+                </div>
+            </form>
+        </dialog>
+        <dialog id="game-details" aria-labelledby="game-detail-title">
+            <form method="dialog"><button class="btn-secondary" type="submit">關閉</button></form>
+            <div id="game-detail-content"></div>
+        </dialog>
+        <dialog id="auth-dialog" aria-labelledby="auth-title">
+            <form method="dialog"><button class="btn-secondary" type="submit">關閉</button></form>
+            <h2 id="auth-title">登入／註冊</h2>
+            <p id="auth-message" role="status"></p>
+            <div class="dialog-actions">
+                <button id="demo-login" type="button" class="btn-primary">使用展示帳號</button>
+                <button id="demo-logout" type="button" class="btn-secondary">登出展示帳號</button>
+            </div>
+        </dialog>
+        <noscript>請啟用 JavaScript 以使用儀表板。</noscript>
+        <section id="tab-search" role="tabpanel" aria-labelledby="tab-btn-search" class="tab-panel">
+            <div class="page-shell page-content">
+
+                <div class="search-layout">
+                    <!-- 左側篩選面板 -->
+                    <aside aria-label="篩選條件">
+                        <details class="filter-drawer" open>
+                        <summary>篩選條件</summary>
+                        <div class="filter-panel">
+                            <h2 class="filter-heading">多維度篩選 <span aria-hidden="true">★★★</span></h2>
+                            <!-- 遊戲標籤多選 -->
+                            <fieldset class="filter-section">
+                                <legend class="filter-legend">遊戲標籤 <span aria-hidden="true">🎮</span></legend>
+                                <div class="filter-options" id="tag-filters" role="group" aria-label="遊戲標籤篩選">
+                                    <!-- 由 JS 動態生成 -->
+                                </div>
+                            </fieldset>
+
+                            <!-- 價格區間單選 -->
+                            <fieldset class="filter-section">
+                                <legend class="filter-legend">價格區間 <span aria-hidden="true">💰</span></legend>
+                                <div class="filter-options" id="price-filters" role="radiogroup" aria-label="價格區間篩選">
+                                    <!-- 由 JS 動態生成 -->
+                                </div>
+                                <div id="custom-price" hidden>
+                                    <label>USD 最低 <input id="min-price" type="number" min="0" step="0.01"></label>
+                                    <label>USD 最高 <input id="max-price" type="number" min="0" step="0.01"></label>
+                                </div>
+                            </fieldset>
+
+                            <!-- 支援平台多選 -->
+                            <fieldset class="filter-section">
+                                <legend class="filter-legend">支援平台 <span aria-hidden="true">🕹️</span></legend>
+                                <div class="filter-options" id="platform-filters" role="group" aria-label="支援平台篩選">
+                                    <!-- 由 JS 動態生成 -->
+                                </div>
+                            </fieldset>
+
+                            <!-- 最低評分 -->
+                            <fieldset class="filter-section">
+                                <legend class="filter-legend">最低評分 <span aria-hidden="true">⭐</span></legend>
+                                <div id="rating-filter" class="rating-options"></div>
+                            </fieldset>
+
+                            <!-- 清除所有篩選 -->
+                            <button id="clear-filters" class="w-full btn-secondary" aria-label="清除所有篩選條件">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                </svg>
+                                清除所有篩選
+                            </button>
+                        </div>
+                        </details>
+                    </aside>
+
+                    <!-- 右側結果區 -->
+                    <div class="search-results">
+                        <!-- 結果工具列 -->
+                        <div class="results-toolbar">
+                            <div><h2>篩選結果與排序</h2><p id="result-count" aria-live="polite">載入中…</p></div>
+                            <div class="results-controls">
+                                <select id="display-select" class="select-input" aria-label="顯示方式">
+                                    <option value="6">每頁 6 款</option><option value="12" selected>每頁 12 款</option>
+                                </select>
+                                <select id="sort-select" class="select-input" aria-label="排序依據">
+                                    <option value="default">預設排序</option><option value="rating_desc">評分最高</option><option value="popularity_desc">評分人數最多</option>
+                                    <option value="price_asc">價格最低</option><option value="price_desc">價格最高</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <p id="search-feedback" role="status" hidden></p>
+                        <button id="clear-explore" type="button" class="btn-secondary" hidden></button>
+                        <!-- 遊戲卡片網格 -->
+                        <div id="games-grid" class="games-grid" role="list" aria-label="遊戲搜尋結果">
+                            <!-- 由 JS 動態生成 -->
+                        </div>
+
+                        <!-- 分頁控制 -->
+                        <nav id="pagination" class="flex items-center justify-center gap-2 mt-8" aria-label="分頁導航" hidden>
+                            <!-- 由 JS 動態生成 -->
+                        </nav>
+
+                        <!-- 空狀態 -->
+                        <div id="empty-state" class="hidden text-center py-16">
+                            <svg class="w-16 h-16 mx-auto text-text-muted mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <h3 class="text-lg font-medium text-text-secondary mb-2">找不到符合條件的遊戲</h3>
+                            <p class="text-text-muted mb-4">嘗試調整篩選條件或關鍵字</p>
+                            <button id="reset-filters-from-empty" class="btn-primary">重置所有篩選</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 2: 數據視覺化儀表板 -->
+        <section id="tab-dashboard" role="tabpanel" aria-labelledby="tab-btn-dashboard" class="tab-panel hidden">
+            <div class="dashboard-shell neon-box-orange">
+                <header class="section-heading"><h2>數據視覺化儀表板</h2><p id="stats-source"></p><button id="explore-games" class="btn-secondary" type="button">探索高評價、低評分人數遊戲</button></header>
+
+                <!-- KPI 指標卡 -->
+                <div class="kpi-grid" id="kpi-cards">
+                    <!-- 由 JS 動態生成 -->
+                </div>
+                <p id="chart-message" role="status"></p>
+
+                <!-- 圖表區 -->
+                <div class="chart-grid">
+                    <!-- 左：熱門標籤排行（橫向長條圖） -->
+                    <div class="chart-card neon-box-orange">
+                        <div class="chart-header">
+                            <h3 class="chart-title">熱門標籤排行</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="chart-top-tags" aria-label="熱門標籤排行橫向長條圖"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- 中：遊戲價格區間分布（環圈圖） -->
+                    <div class="chart-card neon-box-orange">
+                        <div class="chart-header">
+                            <h3 class="chart-title">價格區間分布</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="chart-price-dist" aria-label="遊戲價格區間分布環圈圖"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- 右：評分與熱度關聯分析（散佈圖） -->
+                    <div class="chart-card neon-box-orange">
+                        <div class="chart-header">
+                            <h3 class="chart-title">評分與熱度分析</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="chart-rating-scatter" aria-label="評分與熱度關聯散佈圖"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 3: 個人收藏與追蹤 -->
+        <section id="tab-collection" role="tabpanel" aria-labelledby="tab-btn-collection" class="tab-panel hidden">
+            <div class="page-shell page-content">
+                <header class="mb-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <div>
+                            <h1 class="text-3xl font-bold bg-gradient-to-r from-neon-cyan to-neon-orange bg-clip-text text-transparent">個人收藏與追蹤</h1>
+                        </div>
+                        <div class="flex items-center gap-3" id="collection-user-info">
+                            <!-- 由 JS 動態生成 -->
+                        </div>
+                    </div>
+                </header>
+
+                <!-- 上半部：我的收藏與追蹤清單 -->
+                <div class="collection-shell neon-box-cyan">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+                        <h2 class="text-xl font-semibold text-text-primary">我的收藏與追蹤清單 <span aria-hidden="true">✨</span></h2>
+                        <div class="flex items-center gap-2" role="group" aria-label="收藏檢視類型切換">
+                            <button class="collection-tab-btn px-4 py-2 rounded-lg text-sm font-medium transition-all" data-type="all" aria-pressed="true">全部</button>
+                            <button class="collection-tab-btn px-4 py-2 rounded-lg text-sm font-medium transition-all" data-type="collected" aria-pressed="false">已收藏</button>
+                            <button class="collection-tab-btn px-4 py-2 rounded-lg text-sm font-medium transition-all" data-type="followed" aria-pressed="false">追蹤中</button>
+                        </div>
+                    </div>
+
+                    <label>搜尋收藏 <input id="collection-search" type="search" class="select-input"></label>
+                    <p id="collection-count" role="status"></p>
+                    <div id="followed-authors"></div>
+                    <div id="collection-list" class="games-grid" role="list" aria-label="收藏遊戲清單">
+                        <!-- 由 JS 動態生成 -->
+                    </div>
+
+                    <!-- 空狀態 -->
+                    <div id="collection-empty" class="hidden text-center py-16">
+                        <svg class="w-16 h-16 mx-auto text-text-muted mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
+                        </svg>
+                        <h3 class="text-lg font-medium text-text-secondary mb-2" id="collection-empty-title">收藏清單是空的</h3>
+                        <p class="text-text-muted mb-4" id="collection-empty-desc">去「遊戲搜尋與篩選」頁面發現喜歡的遊戲並加入收藏吧！</p>
+                        <button id="go-to-search" class="btn-primary">前往搜尋遊戲</button>
+                    </div>
+                </div>
+
+                <!-- 下半部：猜你喜歡（推薦） -->
+                <div class="collection-shell neon-box-orange">
+                    <h2 class="text-xl font-semibold text-text-primary mb-6 flex items-center gap-2">
+                        <svg class="w-6 h-6 neon-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                        </svg>
+                        猜你喜歡（基於標籤重疊推薦） <span aria-hidden="true">🕹️</span>
+                    </h2>
+                    <div id="recommendations-grid" class="games-grid" role="list" aria-label="推薦遊戲清單">
+                        <!-- 由 JS 動態生成 -->
+                    </div>
+
+                    <!-- 推薦空狀態 -->
+                    <div id="recommendations-empty" class="hidden text-center py-16">
+                        <svg class="w-16 h-16 mx-auto text-text-muted mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                        <h3 class="text-lg font-medium text-text-secondary mb-2">暫無推薦遊戲</h3>
+                        <p class="text-text-muted mb-4">先收藏幾款遊戲，系統才能根據你的喜好推薦更多精彩內容</p>
+                        <button id="go-to-search-from-rec" class="btn-primary">去收藏遊戲</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <a href="https://itch.io/" target="_blank" rel="noopener noreferrer">資料來源 itch.io</a>
+        <span>國立高雄科技大學 · 網路資料庫程式設計 · 第十五組</span>
+        <time id="data-updated" hidden></time>
+        <span>本專題為非 itch.io 官方服務。</span>
+    </footer>
+
+    <!-- Toast 通知容器 -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2" aria-live="polite" aria-label="通知訊息"></div>
+
+    <!-- 載入遮罩 -->
+    <div id="loading-overlay" class="loading-overlay hidden" role="status" aria-label="載入中">
+        <div class="loading-spinner"></div>
+        <p class="mt-4 text-text-secondary">資料載入中...</p>
+    </div>
+
+    <!-- 模組載入順序：mockData -> api -> app -->
+    <script id="app-entry" type="module" src="./js/app.js"></script>
+    <script>
+        // 此監視器不依賴 ES Modules 或圖表套件，可在入口載入失敗時顯示錯誤。
+        (() => {
+            const script = document.getElementById("app-entry");
+            const notice = document.getElementById("startup-notice");
+            const message = document.getElementById("startup-message");
+            const status = document.getElementById("connection-status");
+            let pending = true;
+            function show(reason) {
+                if (!pending) return;
+                notice.hidden = false;
+                message.textContent = reason;
+                status.textContent = "● 啟動異常";
+                document.getElementById("result-count").textContent = "尚未載入結果";
+            }
+            const timer = setTimeout(() => show("前端啟動逾時。請確認本機 HTTP 伺服器或部署資源可用。"), 8000);
+            document.addEventListener("itchio:ready", () => {
+                pending = false;
+                clearTimeout(timer);
+                notice.hidden = true;
+            }, { once: true });
+            window.addEventListener("error", event => {
+                if (!pending || (event.target !== script && !event.message)) return;
+                clearTimeout(timer);
+                show(event.message || "無法載入 js/app.js 或其依賴。請檢查 HTTP 狀態、JavaScript MIME 類型及 GitHub Pages 資源路徑。");
+            }, true);
+            window.addEventListener("unhandledrejection", event => {
+                if (!pending) return;
+                clearTimeout(timer);
+                show(`前端啟動失敗：${event.reason?.message ?? String(event.reason)}`);
+            });
+        })();
+    </script>
+</body>
+</html>
