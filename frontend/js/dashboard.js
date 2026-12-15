@@ -51,7 +51,7 @@ export function renderDashboard(stats, { onTag, onPoint }) {
         return card;
     }));
 
-    byId("stats-source").textContent = getConnection().useMock ? "範圍：72 筆虛構展示遊戲" : "範圍：後端收錄的遊戲樣本";
+    byId("stats-source").textContent = getConnection().useMock ? `範圍：${summary.total_games.toLocaleString("zh-TW")} 筆 itch.io 爬取資料` : "範圍：後端收錄的遊戲樣本";
     if (!window.Chart) {
         byId("chart-message").textContent = "圖表元件載入失敗，重新整理後可再試。";
         return;

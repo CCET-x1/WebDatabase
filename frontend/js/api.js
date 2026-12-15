@@ -23,8 +23,7 @@ import {
 
 import { 
     loadMockGames, 
-    buildMockStats, 
-    INITIAL_USER_COLLECTIONS 
+    buildMockStats 
 } from "./mockData.js";
 
 // ==========================================================================
@@ -98,10 +97,10 @@ function readMockCollections(userId) {
                     }]));
             }
         }
-        return structuredClone(INITIAL_USER_COLLECTIONS[userId] || {});
+        return {};
     } catch (e) {
         debugError("讀取使用者收藏失敗:", e);
-        return structuredClone(INITIAL_USER_COLLECTIONS[userId] || {});
+        return {};
     }
 }
 
@@ -575,7 +574,7 @@ export async function findGame(point) {
 export function followedAuthors(userId) {
     if (!getConnection().useMock) return [];
     try {
-        const saved = JSON.parse(localStorage.getItem(`itchio_mock_authors_${userId}`));
+        const saved = JSON.parse(localStorage.getItem(`itchio_itch_snapshot_authors_${userId}`));
         return Array.isArray(saved) ? saved.filter(author => author?.id != null && typeof author.name === "string") : [];
     } catch { return []; }
 }
@@ -587,14 +586,18 @@ export function toggleAuthor(userId, author) {
     const next = authors.some(item => item.id === author.id)
         ? authors.filter(item => item.id !== author.id)
         : [...authors, { id: author.id, name: author.name, followed_at: new Date().toISOString() }];
-    localStorage.setItem(`itchio_mock_authors_${userId}`, JSON.stringify(next));
+    localStorage.setItem(`itchio_itch_snapshot_authors_${userId}`, JSON.stringify(next));
 }
 
 // 展示篩選選項來自完整目錄，而非目前的搜尋頁。
 export async function getMockFilterOptions() {
     const games = await loadMockGames();
+    const tagCounts = new Map();
+    for (const game of games) {
+        for (const tag of new Set(game.tags)) tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+    }
     return {
-        tags: [...new Set(games.flatMap(game => game.tags))],
+        tags: [...tagCounts.keys()].sort((a, b) => tagCounts.get(b) - tagCounts.get(a) || a.localeCompare(b)),
         platforms: [...new Set(games.flatMap(game => game.platforms))]
     };
 }

@@ -16,6 +16,7 @@
     <nav class="navbar sticky top-0 z-50" role="navigation" aria-label="主導覽列">
         <div class="page-shell">
             <h1 class="brand-name"><img class="brand-logo" src="./favicon.svg" width="32" height="32" alt=""> itch.io 獨立遊戲數據系統</h1>
+            <p class="project-progress">專案進度｜真實資料已接入。Live API 待整合。</p>
             <div class="nav-layout">
                 <!-- 中間：分頁切換 -->
                 <div class="nav-tabs" role="tablist" aria-label="主要功能分頁">
@@ -91,14 +92,14 @@
         <div id="connection-notice" class="connection-notice" hidden role="status">
             <span id="connection-message"></span>
             <button id="retry-data" type="button" class="btn-secondary" hidden>重新載入</button>
-            <button id="use-mock" class="btn-secondary" type="button">使用 Mock 展示</button>
+            <button id="use-mock" class="btn-secondary" type="button">使用本機爬取資料</button>
         </div>
         <dialog id="connection-dialog" aria-labelledby="connection-title">
             <form id="connection-form">
                 <h2 id="connection-title">API 連線設定</h2>
                 <label for="connection-mode">資料來源</label>
                 <select id="connection-mode" class="select-input">
-                    <option value="mock">Mock 展示模式</option>
+                    <option value="mock">本機爬取資料（Mock 模式）</option>
                     <option value="live">Live API</option>
                     <option value="auto">Auto（唯讀連線失敗時使用展示資料）</option>
                 </select>

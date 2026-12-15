@@ -234,7 +234,7 @@ function updateStatus(state) {
     const { mode, useMock } = getConnection();
     if (state) connectionState = state;
     statusButton.dataset.live = String(!useMock && connectionState === "LIVE");
-    statusButton.textContent = `● ${useMock ? "MOCK 展示資料" : (connectionState ?? "CONNECTING 連線中")}`;
+    statusButton.textContent = `● ${useMock ? "itch.io 爬取快照" : (connectionState ?? "CONNECTING 連線中")}`;
     const hasDemoAccount = useMock && demoSignedIn();
     byId("user-menu-btn").hidden = !hasDemoAccount;
     byId("open-auth").hidden = hasDemoAccount;
@@ -256,7 +256,7 @@ function updateStatus(state) {
 function fallback(error) {
     useDemoFallback();
     searchPage = 1;
-    showNotice(`${error.message} 已切換至獨立 MOCK 展示資料。`);
+    showNotice(`${error.message} 已切換至本機 itch.io 爬取快照。`);
     updateStatus();
 }
 

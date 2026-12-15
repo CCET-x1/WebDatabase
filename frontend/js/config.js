@@ -211,7 +211,7 @@ export const MOCK_USERS = [
 /** LocalStorage 鍵名常數 */
 export const STORAGE_KEYS = {
     CURRENT_USER: "itchio_current_user",
-    USER_COLLECTIONS: "itchio_user_collections_", // + userId
+    USER_COLLECTIONS: "itchio_itch_snapshot_collections_", // + userId
     USER_PREFERENCES: "itchio_user_preferences_"
 };
 

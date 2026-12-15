@@ -75,25 +75,6 @@ export async function loadMockGames(signal) {
     return games;
 }
 
-export const INITIAL_USER_COLLECTIONS = {
-    1: {
-        2: { collected: true, followed: false },   
-        3: { collected: true, followed: true },    
-        6: { collected: true, followed: false },   
-        10: { collected: false, followed: true }   
-    },
-    2: {
-        1: { collected: true, followed: true },    
-        4: { collected: true, followed: false },   
-        5: { collected: true, followed: true },    
-        9: { collected: false, followed: true }    
-    },
-    3: {
-        2: { collected: true, followed: false },   
-        15: { collected: true, followed: true }    
-    }
-};
-
 // ==========================================================================
 // 從展示目錄計算統計（對應 GET /api/stats 回傳格式）
 // ==========================================================================

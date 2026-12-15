@@ -22,21 +22,21 @@ failMockRead = false;
 const MOCK_GAMES = await loadMockGames();
 globalThis.fetch = nativeFetch;
 const { adaptGame, adaptGamePage } = await import("../frontend/js/adapters.js");
-const page = options => api.getGames({ limit: 100, ...options });
+const page = options => api.getGames({ limit: MOCK_GAMES.length, ...options });
 
 test("展示資料、多標籤、平台、評分、搜尋、分頁與取消", async () => {
-    assert.equal(MOCK_GAMES.length, 72);
-    assert.equal(new Set(MOCK_GAMES.map(game => game.game_id)).size, 72);
+    assert.equal(MOCK_GAMES.length, 540);
+    assert.equal(new Set(MOCK_GAMES.map(game => game.game_id)).size, 540);
     const result = await page({ tags: ["Pixel Art", "Horror"], platforms: ["Linux", "Web"], min_rating: 3 });
     const expected = MOCK_GAMES.filter(g => g.tags.includes("Pixel Art") && g.tags.includes("Horror") &&
         g.platforms.some(p => ["Linux", "Web"].includes(p)) && g.rating >= 3);
     assert(expected.length > 0);
     assert.deepEqual(result.data.map(g => g.game_id).sort(), expected.map(g => g.game_id).sort());
-    assert((await page({ keyword: "紙舟工作室" })).data.length > 0);
-    assert((await page({ keyword: "霧港" })).data.every(g => g.title.includes("霧港")));
+    assert((await page({ keyword: MOCK_GAMES[0].developer })).data.length > 0);
+    assert((await page({ keyword: MOCK_GAMES[0].title })).data.every(g => g.title.toLowerCase().includes(MOCK_GAMES[0].title.toLowerCase())));
     const second = await api.getGames({ page: 2, limit: 12, sort_by: "default" });
-    assert.equal(second.pagination.totalPages, 6);
-    assert.equal(second.data[0].game_id, 13);
+    assert.equal(second.pagination.totalPages, 45);
+    assert.equal(second.data[0].game_id, MOCK_GAMES[12].game_id);
     const controller = new AbortController();
     const request = api.getGames({}, controller.signal);
     controller.abort();
@@ -44,13 +44,14 @@ test("展示資料、多標籤、平台、評分、搜尋、分頁與取消", as
 });
 
 test("舊版收藏資料與有效收藏遷移", async () => {
-    const key = "itchio_user_collections_1";
-    for (const value of ["null", "[]", "{", '{"1":null,"2":{"is_collected":true}}']) {
+    const key = "itchio_itch_snapshot_collections_1";
+    const id = MOCK_GAMES[0].game_id;
+    for (const value of ["null", "[]", "{", JSON.stringify({1: null, [id]: {is_collected: true}})]) {
         values.set(key, value);
         const result = await api.getGames({ limit: 12 });
         assert.equal(result.data.length, 12);
     }
-    assert.equal((await api.getUserCollections(1, "collected"))[0].game_id, 2);
+    assert.equal((await api.getUserCollections(1, "collected"))[0].game_id, id);
     values.delete(key);
 });
 
@@ -58,8 +59,8 @@ test("四種價格、USD 區間及未知價格隔離", async () => {
     const free = (await page({ price_type: "free", max_price: 0 })).data;
     const pwyw = (await page({ price_type: "pwyw" })).data;
     const range = (await page({ min_price: 2, max_price: 5, sort_by: "price_asc" })).data;
-    assert.equal(free.length, 12);
-    assert.equal(pwyw.length, 12);
+    assert.equal(free.length, 229);
+    assert.equal(pwyw.length, 248);
     assert(range.length && range.every(g => g.currency === "USD" && g.price >= 2 && g.price <= 5));
     assert(range.every((g, i) => i === 0 || g.price >= range[i - 1].price));
 });
@@ -67,11 +68,11 @@ test("四種價格、USD 區間及未知價格隔離", async () => {
 test("統計口徑、互斥價格區間、KPI 與空資料", async () => {
     const stats = await api.getStats();
     const rated = MOCK_GAMES.filter(g => g.rating !== null);
-    assert.equal(stats.summary.total_games, 72);
+    assert.equal(stats.summary.total_games, 540);
     assert.equal(stats.summary.total_tags, new Set(MOCK_GAMES.flatMap(g => g.tags)).size);
-    assert.equal(stats.summary.free_ratio, 12 * 100 / 72);
+    assert.equal(stats.summary.free_ratio, 229 * 100 / 540);
     assert.equal(stats.summary.avg_rating, rated.reduce((n, g) => n + g.rating, 0) / rated.length);
-    assert.equal(stats.price_dist.counts.reduce((a, b) => a + b, 0), 72);
+    assert.equal(stats.price_dist.counts.reduce((a, b) => a + b, 0), 540);
     assert.equal(stats.rating_scatter.length, rated.length);
     assert.equal(buildMockStats([]).summary.avg_rating, null);
 });
@@ -215,7 +216,7 @@ test("模擬 DOM：三頁、詳細資訊、圖表生命週期與收藏更新", a
     };
     await import("../frontend/js/app.js");
     await ready(() => nodes["games-grid"].children.length === 12);
-    assert.equal(nodes["result-count"].textContent, "共 72 款遊戲");
+    assert.equal(nodes["result-count"].textContent, "共 540 款遊戲");
     const body = nodes["games-grid"].children[0].children[1];
     const footer = body.children.at(-1);
     footer.children.find(node => node.textContent === "詳細資訊").click();
@@ -226,7 +227,7 @@ test("模擬 DOM：三頁、詳細資訊、圖表生命週期與收藏更新", a
     assert.deepEqual(charts.map(chart => chart.config.type), ["bar", "doughnut", "scatter"]);
     assert.equal(nodes["kpi-cards"].children.length, 4);
     charts[0].config.options.onClick({}, [{ index: 0 }]);
-    await ready(() => location.hash === "#search" && nodes["result-count"].textContent !== "共 72 款遊戲");
+    await ready(() => location.hash === "#search" && nodes["result-count"].textContent !== "共 540 款遊戲");
     assert(charts.every(chart => chart.destroyed));
     tabs[2].click();
     await ready(() => nodes["recommendations-grid"].children.length > 0);

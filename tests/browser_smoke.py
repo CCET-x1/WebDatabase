@@ -36,11 +36,11 @@ try {
         output.dataset.state = "pass";
     } else {
     await wait(() => el("games-grid").querySelectorAll("article").length === 12, "initial cards");
-    assert(el("result-count").textContent.includes("72"), "catalog total");
+    assert(el("result-count").textContent.includes("540"), "catalog total");
     assert(document.documentElement.scrollWidth <= innerWidth + 1, "horizontal overflow");
-    assert(el("tag-filters").querySelector("input[value='Action']"), "Action filter");
-    assert(el("tag-filters").querySelector("input[value='Strategy']"), "catalog filter");
-    assert(el("platform-filters").querySelectorAll("input").length === 4, "platform filters");
+    assert(el("tag-filters").querySelector("input[value='Romance']"), "Romance filter");
+    assert(el("tag-filters").querySelector("input[value='Pixel Art']"), "catalog filter");
+    assert(el("platform-filters").querySelector("input[value=Android]"), "platform filters");
     assert(el("price-filters").querySelectorAll("input").length === 6, "price filters");
     assert(el("rating-filter").querySelectorAll("button").length === 4, "rating filters");
     assert(el("user-menu-btn").hidden !== el("open-auth").hidden, "mutually exclusive login UI");
@@ -52,7 +52,7 @@ try {
     } else {
         assert(!document.querySelector(".filter-drawer").open, "mobile filter drawer");
     }
-    assert(!performance.getEntriesByType("resource").some(entry => !entry.name.startsWith(location.origin) && !entry.name.startsWith("data:")), "external dependency");
+    assert(!performance.getEntriesByType("resource").some(entry => !entry.name.startsWith(location.origin) && !entry.name.startsWith("data:") && !(entry.initiatorType === "img" && new URL(entry.name).hostname.endsWith(".itch.zone"))), "external dependency");
     assert(!performance.getEntriesByType("resource").some(entry => entry.name.includes("/api/")), "mock triggered a live request");
     el("games-grid").querySelector(".details-button").click();
     assert(el("game-details").open, "detail dialog");
@@ -71,12 +71,12 @@ try {
     el("sort-select").value = "price_desc";
     el("sort-select").dispatchEvent(new Event("change"));
     await wait(() => el("pagination").textContent.includes("1 /"), "sort resets page");
-    document.querySelector("#tag-filters input[value='Action']").click();
+    document.querySelector("#tag-filters input[value='Romance']").click();
     document.querySelector("#platform-filters input[value='Web']").click();
     await wait(() => el("games-grid").getAttribute("aria-busy") === "false", "combined filters");
-    assert(!el("result-count").textContent.includes("72"), "filter changes total");
+    assert(!el("result-count").textContent.includes("540"), "filter changes total");
     el("clear-filters").click();
-    await wait(() => el("result-count").textContent.includes("72"), "reset filters");
+    await wait(() => el("result-count").textContent.includes("540"), "reset filters");
     const field = el("global-search");
     field.value = "invalid-game-name";
     field.dispatchEvent(new Event("input"));
@@ -93,7 +93,7 @@ try {
         chart.options.onClick({}, [{ index: 0 }]);
         await wait(() => !el("tab-search").classList.contains("hidden") &&
             el("games-grid").getAttribute("aria-busy") === "false" &&
-            el("result-count").textContent !== "共 72 款遊戲", "tag navigation");
+            el("result-count").textContent !== "共 540 款遊戲", "tag navigation");
         assert(!window.Chart.getChart("chart-top-tags"), "chart destroy");
     }
     el("tab-btn-dashboard").click();
@@ -111,7 +111,7 @@ try {
     await wait(() => el("collection-list").querySelectorAll("article").length === count + 1, "collection update");
     el("collection-list").querySelector(".action-follow").click();
     await wait(() => el("followed-authors").querySelector(".author-row"), "author follow");
-    assert(JSON.parse(localStorage.getItem("itchio_user_collections_1")), "persistent collection storage");
+    assert(JSON.parse(localStorage.getItem("itchio_itch_snapshot_collections_1")), "persistent collection storage");
     assert(!output.dataset.runtimeError, "uncaught JavaScript error");
     sessionStorage.setItem("browser-smoke-reload", JSON.stringify({ count: count + 1, charts: output.dataset.charts }));
     location.reload();
@@ -192,7 +192,7 @@ class Handler(SimpleHTTPRequestHandler):
             original = (FRONTEND / "index.html").read_text(encoding="utf-8")
             probe = PROBE if route == "/nkust/" else FAILURE_PROBE
             if route == "/nkust/":
-                seed = "<script>if(!localStorage.getItem('itchio_user_collections_1'))localStorage.setItem('itchio_user_collections_1','null');</script>"
+                seed = "<script>if(!localStorage.getItem('itchio_itch_snapshot_collections_1'))localStorage.setItem('itchio_itch_snapshot_collections_1','null');</script>"
                 original = original.replace("</head>", seed + "</head>")
             body = original.replace("</body>", f'<script type="module">{probe}</script></body>')
         else:
