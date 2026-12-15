@@ -235,4 +235,4 @@ efactor/member4-chart-destroy |
 
 從專案根目錄執行 `node --test tests/frontend.test.mjs`。測試範圍與執行限制見 [TEST_REPORT.md](./TEST_REPORT.md)，組員待確認事項見 [API_SPEC.md](./API_SPEC.md#總規格對接狀態)。
 
-目前沒有已核實的 GitHub Pages 網址。完成團隊 PR 並在 GitHub 啟用 Pages 後，以 Actions 部署紀錄的 `page_url` 為準。
+網站已透過 GitHub Pages 發佈，最新部署以 Actions 紀錄的 `page_url` 為準。[開啟網站](https://ccet-x1.github.io/WebDatabase/)
