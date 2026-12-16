@@ -1093,6 +1093,7 @@ body {
 .page-content { padding-block: 24px; }
 .brand-logo { display: inline-block; vertical-align: -.24em; }
 .project-progress { text-align: center; color: #a0aec0; font-size: .85rem; margin: 0 0 .5rem; }
+.progress-link { color: #67e8f9; text-decoration: underline; }
 .search-layout { display: grid; grid-template-columns: 280px minmax(0,1fr); align-items: start; gap: 24px; }
 .search-results { min-inline-size: 0; }
 #games-grid { grid-template-columns: repeat(auto-fill,minmax(min(100%,220px),1fr)); }

@@ -4,9 +4,19 @@
 
 ## 專案進度與狀態
 
-- **前端已上線**。搜尋、篩選與儀表板使用 540 筆 itch.io 爬取快照。[GitHub Pages](https://ccet-x1.github.io/WebDatabase/)
-- **驗收已完成**。8 項 Node 測試通過，並驗證桌面、平板與手機的主要操作流程。
-- **查詢 API 已合入**。FastAPI 支援查詢、伺服器分頁與統計；公開頁面預設使用 Auto，優先連線至公開 HTTPS API。暫時離線時可使用本機快照。[API 文件](https://ccet-x1-webdatabase-api.onrender.com/docs)收藏與作者追蹤目前仍儲存在瀏覽器。[後端啟動方式](./backend/README.md)
+**Live API 已上線。** 公開前端由 GitHub Pages 提供，FastAPI 在 Render 上提供查詢服務。網站預設使用 Auto，API 暫時無法連線時會切回 540 筆爬取快照。[開啟網站](https://ccet-x1.github.io/WebDatabase/) · [API 文件](https://ccet-x1-webdatabase-api.onrender.com/docs) · [後端啟動方式](./backend/README.md)
+
+### 公開網站 Live 驗證
+
+| 功能 | 實測結果 |
+| --- | --- |
+| 搜尋 | 搜尋 `The Freak Circus` 命中 1 筆 |
+| 篩選 | `Horror` 標籤命中 142 筆 |
+| 分頁 | 篩選後切到第 2 頁，顯示 `2 / 12` |
+| 統計 | 儀表板顯示 540 款遊戲，標籤、價格與評分圖表均已載入 |
+
+驗證時頁首顯示 `LIVE`。若瀏覽器曾另存資料來源，從右上角連線設定選「恢復預設」即可套用目前的 Auto 設定。前端 8 項、後端 21 項自動測試均通過。
+
 
 ---
 
@@ -105,7 +115,7 @@ FastAPI 可用 8000，Flask 可將網址改為 `http://127.0.0.1:5000`。瀏覽�
 
 ## 🐍 Python Flask / FastAPI 開啟 CORS 教學範例
 
-前端預設為 Mock。切換 Live API 時，可填入 http://127.0.0.1:8000（FastAPI）或 http://127.0.0.1:5000（Flask）。請依實際前端網址設定後端 CORS，並將範例的 `<user>` 替換成 GitHub 帳號或組織名稱。
+本機前端預設為 Mock。若要在本機切換 Live API，可填入 http://127.0.0.1:8000（FastAPI）或 http://127.0.0.1:5000（Flask）。請依實際前端網址設定後端 CORS，並將範例的 `<user>` 替換成 GitHub 帳號或組織名稱。
 
 ### FastAPI（推薦，成員 3/5 使用）
 
@@ -209,7 +219,7 @@ efactor/member4-chart-destroy |
 ## 📋 開發檢查清單
 
 - [ ] Mock 模式可在無後端時操作。封面在本地產生，Chart.js 4.4.1 與 Tailwind 3.4.17 編譯樣式均隨專案提供。
-- [ ] 在右上角切換 Live API 並驗證公開端點回傳欄位
+- [x] 公開網站已驗證 Live 搜尋、篩選、分頁和統計
 - [ ] 所有圖表分頁切換無記憶體洩漏（chart.destroy()）
 - [ ] 響應式斷點：手機 < 640px、平板 640-1024px、桌面 > 1024px
 - [ ] 深色模式所有文字對比度符合 WCAG AA
