@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: ccet-x1-webdatabase-api
+    runtime: python
+    plan: free
+    branch: codex/frontend-handoff
+    autoDeployTrigger: "off"
+    buildCommand: python -m pip install -r backend/requirements.txt
+    startCommand: uvicorn backend.app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: GAMES_DATA_PATH
+        value: frontend/data/mock-games.json
