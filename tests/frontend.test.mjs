@@ -109,10 +109,12 @@ test("Live 契約、未知欄位、HTTP 狀態、Auto 隔離與分頁回應", as
             requests.push([new URL(url), options]);
             return Response.json([{ game_id: 500, title: "Live", price: null, rating: null }]);
         };
-        const result = await api.getGames({ tags: ["RPG", "Action"], max_price: 0 });
+        const result = await api.getGames({ tags: ["RPG", "Action"], min_price: 0, max_price: 0, price_type: "free" });
         assert.equal(requests.length, 1);
         assert.equal(requests[0][0].searchParams.get("tags"), "RPG,Action");
         assert.equal(requests[0][0].searchParams.get("page"), "1");
+        assert.equal(requests[0][0].searchParams.get("price_type"), "free");
+        assert.equal(requests[0][0].searchParams.get("min_price"), "0");
         assert.equal(result.data[0].rating, null);
         await assert.rejects(api.toggleCollection(1, 500, "collect"), /會員身分/);
         assert.equal(requests.length, 1);

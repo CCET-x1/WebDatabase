@@ -6,7 +6,7 @@
 
 - **前端已上線**。搜尋、篩選與儀表板使用 540 筆 itch.io 爬取快照。[GitHub Pages](https://ccet-x1.github.io/WebDatabase/)
 - **驗收已完成**。8 項 Node 測試通過，並驗證桌面、平板與手機的主要操作流程。
-- **查詢 API 已合入**。FastAPI 支援查詢、伺服器分頁與統計；公開頁面使用本機快照，Live 模式需提供 HTTPS API 網址。收藏與作者追蹤目前仍儲存在瀏覽器。[後端啟動方式](./backend/README.md)
+- **查詢 API 已合入**。FastAPI 支援查詢、伺服器分頁與統計；公開頁面預設使用 Auto，優先連線至公開 HTTPS API。暫時離線時可使用本機快照。[API 文件](https://ccet-x1-webdatabase-api.onrender.com/docs)收藏與作者追蹤目前仍儲存在瀏覽器。[後端啟動方式](./backend/README.md)
 
 ---
 

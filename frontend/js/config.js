@@ -14,12 +14,16 @@ export const USE_MOCK = true;
 
 /** 後端 API 基礎網址（相容 FastAPI 8000 或 Flask 5000） */
 export const API_BASE_URL = "http://127.0.0";
+export const PUBLIC_API_BASE_URL = "https://ccet-x1-webdatabase-api.onrender.com";
 export const DEFAULT_API_BASE_URL = API_BASE_URL;
 export const SEARCH_DEBOUNCE = 300;
 export const HIDDEN_GEM = Object.freeze({ minRating: 4.5, minRatingCount: 5, maxRatingCount: 100 });
 let demoFallback = false;
 const CONNECTION_KEY = "itchio_connection";
-let connection = { useMock: USE_MOCK, baseUrl: DEFAULT_API_BASE_URL };
+const onGitHubPages = globalThis.location?.origin === "https://ccet-x1.github.io";
+let connection = onGitHubPages
+    ? { mode: "auto", useMock: false, baseUrl: PUBLIC_API_BASE_URL }
+    : { useMock: USE_MOCK, baseUrl: DEFAULT_API_BASE_URL };
 
 let defaultConnection = { ...connection };
 

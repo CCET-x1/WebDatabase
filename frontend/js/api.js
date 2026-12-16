@@ -13,6 +13,7 @@ import {
     DEFAULT_USER_ID, 
     DEFAULT_PAGE_SIZE,
     REQUEST_TIMEOUT,
+    PUBLIC_API_BASE_URL,
     STORAGE_KEYS,
     debugLog,
     debugError,
@@ -303,7 +304,10 @@ function calculateRecommendations(catalog, userId, limit = 10) {
 async function fetchApi(url, options = {}) {
     const controller = new AbortController();
     const signal = options.signal ? AbortSignal.any([options.signal, controller.signal]) : controller.signal;
-    const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT);
+    // 免費服務休眠後，第一個請求可能需要等待冷啟動。
+    const isPublicApi = new URL(url).origin === PUBLIC_API_BASE_URL;
+    const timeout = isPublicApi ? 70000 : REQUEST_TIMEOUT;
+    const timeoutId = setTimeout(() => controller.abort(), timeout);
     
     try {
         const response = await fetch(url, {
@@ -320,6 +324,9 @@ async function fetchApi(url, options = {}) {
             throw Object.assign(new Error(errorData.message || `HTTP ${response.status}`), { status: response.status });
         }
         
+        if (isPublicApi && response.headers.get("content-type")?.includes("text/html")) {
+            throw Object.assign(new Error("公開 API 正在啟動，請稍後重試。"), { offline: true });
+        }
         return await response.json();
     } catch (error) {
         if (options.signal?.aborted) throw options.signal.reason;
@@ -404,6 +411,8 @@ export async function getGames(params = {}, signal) {
     const queryParams = new URLSearchParams();
     if (keyword) queryParams.set("keyword", keyword);
     if (tags.length) queryParams.set("tags", tags.join(","));
+    if (params.min_price != null) queryParams.set("min_price", String(params.min_price));
+    if (params.price_type) queryParams.set("price_type", params.price_type);
     if (max_price !== null) queryParams.set("max_price", String(max_price));
     if (platforms.length) queryParams.set("platforms", platforms.join(","));
     if (min_rating > 0) queryParams.set("min_rating", String(min_rating));

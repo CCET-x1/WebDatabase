@@ -160,8 +160,8 @@ function searchParams() {
     const price = selectedValues("price")[0];
     const numeric = id => byId(id).value === "" ? null : Number(byId(id).value);
     const mock = getConnection().useMock;
-    const min = mock && price === "custom" ? numeric("min-price") : null;
-    const max = mock && price === "custom" ? numeric("max-price") : (PRICE_RANGES.find(range => range.value === price)?.maxPrice ?? null);
+    const min = price === "custom" ? numeric("min-price") : null;
+    const max = price === "custom" ? numeric("max-price") : (PRICE_RANGES.find(range => range.value === price)?.maxPrice ?? null);
     if ([min, max].some(value => value !== null && (!Number.isFinite(value) || value < 0))) {
         throw new Error("請輸入有效的非負價格");
     }
@@ -171,7 +171,7 @@ function searchParams() {
         tags: selectedValues("tags"),
         platforms: selectedValues("platforms"),
         min_price: min, max_price: max,
-        price_type: mock && ["free", "pwyw"].includes(price) ? price : undefined,
+        price_type: ["free", "pwyw"].includes(price) ? price : undefined,
         min_rating: explore ? Math.max(minRating, HIDDEN_GEM.minRating) : minRating,
         explore: explore && mock ? HIDDEN_GEM : undefined,
         sort_by: byId("sort-select").value,
@@ -239,14 +239,7 @@ function updateStatus(state) {
     byId("user-menu-btn").hidden = !hasDemoAccount;
     byId("open-auth").hidden = hasDemoAccount;
     if (!hasDemoAccount) setMenu(false);
-    for (const option of document.querySelectorAll('input[name="price"]')) {
-        const demoOnly = ["pwyw", "custom"].includes(option.value);
-        option.parentElement.hidden = !useMock && demoOnly;
-        if (!useMock && demoOnly && option.checked) {
-            document.querySelector('input[name="price"][value=""]').checked = true;
-        }
-    }
-    byId("custom-price").hidden = !useMock || selectedValues("price")[0] !== "custom";
+    byId("custom-price").hidden = selectedValues("price")[0] !== "custom";
     byId("explore-games").disabled = !useMock;
     byId("explore-games").title = useMock ? "" : "正式 API 的評分人數篩選待確認";
     statusButton.title = `資料模式 ${mode}`;
