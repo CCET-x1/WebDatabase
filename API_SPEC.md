@@ -343,12 +343,12 @@
 
 | Method / Endpoint | 前端使用方式 | 權限與待確認 |
 |---|---|---|
-| GET /api/games | 查詢參數及純陣列依第 1 節。辨識帶 pagination 的回應後才嘗試 page、page_size；回應必須明確回傳 page、page_size、total、total_pages 整數 | 預期公開。後端分頁、篩選選項清單、價格幣別、最低價格、付費類型與評分人數待確認 |
+| GET /api/games | 前端送出 page、page_size。分頁回應包含 data、pagination；pagination 回傳 page、page_size、total、total_pages 整數。未帶分頁參數時 API 可回傳純陣列 | 查詢、篩選和分頁已實作；完整可用參數見 [後端 README](./backend/README.md) |
 | GET /api/stats | 統計與連線測試共用此路由。比率使用 0–100；平均值建議排除未知評分。散佈資料若附 game_id 即以 ID 比對，否則只接受唯一同名結果 | 預期公開。樣本範圍、更新時間、價格區間與缺失評分規則待確認 |
 | GET /api/users/{user_id}/collections | 現有回應詳第 3 節。目前透過展示帳號測試收藏 | 正式請求須等待身分驗證、授權與 ID 對應 |
 | POST /api/users/{user_id}/collections | 現有切換 Body 與回應詳第 3 節。正式 UI 尚未送出寫入請求 | 遊戲型 follow 無法替代作者型 follow；需確認作者 ID 與操作端點 |
 | GET /api/users/{user_id}/recommendations | 現有回應詳第 4 節。展示以 Jaccard 依相似度排序、match_score 保留命中標籤個數 | 正式推薦授權與分數口徑待確認 |
-| GET /api/games/{id}、/api/filters、/api/games/{id}/snapshots、/api/health | 暫定。細節目前使用既有列表欄位，沒有快照 | 路由與回應待確認 |
+| GET /api/games/{id}、/api/filters、/api/health | 後端已提供遊戲詳細資料、篩選選項及健康檢查。前端目前沿用列表欄位呈現細節 | /api/games/{id}/snapshots 待實作 |
 | POST /api/auth/register、/api/auth/login、/api/auth/logout；GET /api/auth/me；/api/follows | 暫定。展示登入不要求密碼，作者追蹤僅寫入 Mock 儲存空間 | 確認 Session／Token、CSRF、SameSite、Secure、CORS、驗證錯誤及 CRUD 權限 |
 
 ### 前端欄位相容

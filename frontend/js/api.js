@@ -409,14 +409,10 @@ export async function getGames(params = {}, signal) {
     if (min_rating > 0) queryParams.set("min_rating", String(min_rating));
     if (sort_by && sort_by !== "default") queryParams.set("sort_by", sort_by);
     
+    queryParams.set("page", String(page));
+    queryParams.set("page_size", String(limit));
     try {
-        // 現有契約為完整陣列。若後端明確回傳分頁資訊，才使用分頁參數。
-        let payload = await fetchApi(`${getApiUrl("/games")}?${queryParams}`, { signal });
-        if (payload?.pagination && (payload.pagination.page !== page || payload.pagination.page_size !== limit)) {
-            queryParams.set("page", String(page));
-            queryParams.set("page_size", String(limit));
-            payload = await fetchApi(`${getApiUrl("/games")}?${queryParams}`, { signal });
-        }
+        const payload = await fetchApi(`${getApiUrl("/games")}?${queryParams}`, { signal });
         const normalized = adaptGamePage(payload, limit);
         if (normalized.pagination && normalized.pagination.page !== page) throw new Error("後端分頁回應與請求不一致");
         return normalized.pagination ? { data: normalized.games, pagination: normalized.pagination } :
