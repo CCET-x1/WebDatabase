@@ -23,9 +23,22 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: actions/configure-pages@v5
+      - name: 以提交版本標記 JavaScript 入口
+        run: |
+          python3 - <<'PY'
+          from os import environ
+          from pathlib import Path
+
+          path = Path("frontend/index.html")
+          html = path.read_text(encoding="utf-8")
+          entry = 'src="./js/app.js"'
+          if html.count(entry) != 1:
+              raise SystemExit("找不到唯一的前端入口")
+          versioned = f'src="./js/app.js?v={environ["GITHUB_SHA"]}"'
+          path.write_text(html.replace(entry, versioned), encoding="utf-8")
+          PY
       - uses: actions/upload-pages-artifact@v4
         with:
           path: ./frontend
-          include-hidden-files: true
       - id: publish
         uses: actions/deploy-pages@v4

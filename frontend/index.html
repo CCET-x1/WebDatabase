@@ -85,7 +85,7 @@
     <main class="min-h-screen" id="main-content" role="main">
         <div id="startup-notice" class="connection-notice" role="status" hidden>
             <p id="startup-message"></p>
-            <a class="btn-secondary" href="./">重新載入首頁</a>
+            <a id="startup-retry" class="btn-secondary" href="./">重新載入首頁</a>
         </div>
         <!-- Tab 1: 遊戲搜尋與篩選 -->
         <div id="connection-notice" class="connection-notice" hidden role="status">
@@ -355,7 +355,7 @@
         <p class="mt-4 text-text-secondary">資料載入中...</p>
     </div>
 
-    <!-- 模組載入順序：mockData -> api -> app -->
+    <!-- GitHub Pages 部署時會為入口加上提交版本，讓新頁面取得對應的 JavaScript。 -->
     <script id="app-entry" type="module" src="./js/app.js"></script>
     <script>
         // 此監視器不依賴 ES Modules 或圖表套件，可在入口載入失敗時顯示錯誤。
@@ -364,15 +364,24 @@
             const notice = document.getElementById("startup-notice");
             const message = document.getElementById("startup-message");
             const status = document.getElementById("connection-status");
+            const retry = document.getElementById("startup-retry");
+            retry.addEventListener("click", () => {
+                const home = new URL("./", location.href);
+                home.searchParams.set("reload", Date.now());
+                retry.href = home.href;
+            });
             let pending = true;
             function show(reason) {
                 if (!pending) return;
                 notice.hidden = false;
                 message.textContent = reason;
                 status.textContent = "● 啟動異常";
-                document.getElementById("result-count").textContent = "尚未載入結果";
+                if (!document.getElementById("games-grid").childElementCount) {
+                    document.getElementById("result-count").textContent = "尚未載入結果";
+                }
             }
-            const timer = setTimeout(() => show("前端啟動逾時。請確認本機 HTTP 伺服器或部署資源可用。"), 8000);
+            const startupFailure = "網站未能完成載入。請重新載入首頁後再試。";
+            const timer = setTimeout(() => show("網站啟動時間較長。若畫面未更新，請重新載入首頁。"), 8000);
             document.addEventListener("itchio:ready", () => {
                 pending = false;
                 clearTimeout(timer);
@@ -381,12 +390,12 @@
             window.addEventListener("error", event => {
                 if (!pending || (event.target !== script && !event.message)) return;
                 clearTimeout(timer);
-                show(event.message || "無法載入 js/app.js 或其依賴。請檢查 HTTP 狀態、JavaScript MIME 類型及 GitHub Pages 資源路徑。");
+                show(startupFailure);
             }, true);
             window.addEventListener("unhandledrejection", event => {
                 if (!pending) return;
                 clearTimeout(timer);
-                show(`前端啟動失敗：${event.reason?.message ?? String(event.reason)}`);
+                show(startupFailure);
             });
         })();
     </script>
