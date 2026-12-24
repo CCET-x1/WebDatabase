@@ -174,6 +174,7 @@ test("模擬 DOM：三頁、詳細資訊、圖表生命週期與收藏更新", a
         showModal() { this.open = true; }
         close() { this.open = false; }
         click() { this.events.click?.({ currentTarget: this }); }
+        focus() { this.focused = true; }
     }
     const html = readFileSync(new URL("../frontend/index.html", import.meta.url), "utf8");
     const nodes = Object.fromEntries([...html.matchAll(/\bid="([^"]+)"/g)].map(m => [m[1], new Node()]));
@@ -220,19 +221,26 @@ test("模擬 DOM：三頁、詳細資訊、圖表生命週期與收藏更新", a
     await import("../frontend/js/app.js");
     await ready(() => nodes["games-grid"].children.length === 12);
     assert.equal(nodes["result-count"].textContent, "共 540 款遊戲");
+    nodes["demo-search"].click();
+    await ready(() => nodes["result-count"].textContent === "共 1 款遊戲");
+    assert.equal(nodes["global-search"].value, "The Freak Circus");
     const body = nodes["games-grid"].children[0].children[1];
     const footer = body.children.at(-1);
     footer.children.find(node => node.textContent === "詳細資訊").click();
     assert(nodes["game-details"].open);
     nodes["game-details"].close();
-    tabs[1].click();
+    nodes["demo-horror"].click();
+    await ready(() => nodes["result-count"].textContent === "共 142 款遊戲");
+    assert.equal(nodes["global-search"].value, "");
+    nodes["demo-dashboard"].click();
+    assert(nodes["tab-btn-dashboard"].focused);
     await ready(() => charts.length === 3);
     assert.deepEqual(charts.map(chart => chart.config.type), ["bar", "doughnut", "scatter"]);
     assert.equal(nodes["kpi-cards"].children.length, 4);
     charts[0].config.options.onClick({}, [{ index: 0 }]);
-    await ready(() => location.hash === "#search" && nodes["result-count"].textContent !== "共 540 款遊戲");
+    await ready(() => location.hash === "#search" && nodes["result-count"].textContent.startsWith("共 "));
     assert(charts.every(chart => chart.destroyed));
-    tabs[2].click();
+    nodes["demo-collection"].click();
     await ready(() => nodes["recommendations-grid"].children.length > 0);
     const count = nodes["collection-list"].children.length;
     const card = nodes["recommendations-grid"].children[0];

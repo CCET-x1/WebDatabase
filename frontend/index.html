@@ -17,9 +17,8 @@
         <div class="page-shell">
             <h1 class="brand-name"><img class="brand-logo" src="./favicon.svg" width="32" height="32" alt=""> itch.io 獨立遊戲數據系統</h1>
             <div class="project-progress">
-                <p>專案進度｜<strong>Live API 已上線</strong></p>
+                <p><strong>專題展演版</strong> · Live API 已上線</p>
                 <p><a class="progress-link" href="https://github.com/CCET-x1/WebDatabase/blob/codex/frontend-handoff/README.md#專案進度與狀態">交付 README</a> · <a class="progress-link" href="https://ccet-x1-webdatabase-api.onrender.com/docs">API 文件</a> · <a class="progress-link" href="https://ccet-x1-webdatabase-api.onrender.com/api/health">API 狀態</a></p>
-                <p>實測｜搜尋命中 1 筆、Horror 篩選 142 筆、分頁 2 / 12、統計 540 款。</p>
             </div>
             <div class="nav-layout">
                 <!-- 中間：分頁切換 -->
@@ -103,7 +102,7 @@
                 <h2 id="connection-title">API 連線設定</h2>
                 <label for="connection-mode">資料來源</label>
                 <select id="connection-mode" class="select-input">
-                    <option value="mock">本機爬取資料（Mock 模式）</option>
+                    <option value="mock">展演快照（內建 itch.io 爬取資料）</option>
                     <option value="live">Live API</option>
                     <option value="auto">Auto（唯讀連線失敗時使用展示資料）</option>
                 </select>
@@ -136,6 +135,18 @@
         <noscript>請啟用 JavaScript 以使用儀表板。</noscript>
         <section id="tab-search" role="tabpanel" aria-labelledby="tab-btn-search" class="tab-panel">
             <div class="page-shell page-content">
+                <section class="exhibition-guide" aria-labelledby="exhibition-title">
+                    <div class="exhibition-intro">
+                        <h2 id="exhibition-title">探索 itch.io 獨立遊戲</h2>
+                        <p>從 itch.io 爬取快照搜尋遊戲、比較標籤與價格，收藏後查看同類遊戲推薦。</p>
+                    </div>
+                    <div class="exhibition-actions" role="group" aria-label="展演快速操作">
+                        <button id="demo-search" class="btn-primary" type="button">搜尋 The Freak Circus</button>
+                        <button id="demo-horror" class="btn-secondary" type="button">篩選 Horror</button>
+                        <button id="demo-dashboard" class="btn-secondary" type="button">開啟統計圖表</button>
+                        <button id="demo-collection" class="btn-secondary" type="button">體驗展示收藏</button>
+                    </div>
+                </section>
 
                 <div class="search-layout">
                     <!-- 左側篩選面板 -->
@@ -283,7 +294,8 @@
                 <header class="mb-8">
                     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                         <div>
-                            <h1 class="text-3xl font-bold bg-gradient-to-r from-neon-cyan to-neon-orange bg-clip-text text-transparent">個人收藏與追蹤</h1>
+                            <h2 class="text-3xl font-bold bg-gradient-to-r from-neon-cyan to-neon-orange bg-clip-text text-transparent">個人收藏與追蹤</h2>
+                            <p class="card-muted">在展演快照模式收藏一款遊戲，就能在這裡看到推薦如何更新。展示狀態儲存在目前瀏覽器。</p>
                         </div>
                         <div class="flex items-center gap-3" id="collection-user-info">
                             <!-- 由 JS 動態生成 -->

@@ -22,7 +22,8 @@ let demoFallback = false;
 const CONNECTION_KEY = "itchio_connection";
 const onGitHubPages = globalThis.location?.origin === "https://ccet-x1.github.io";
 let connection = onGitHubPages
-    ? { mode: "auto", useMock: false, baseUrl: PUBLIC_API_BASE_URL }
+    // 展演首屏直接使用隨網站部署的快照，Live API 可從連線設定切換。
+    ? { mode: "mock", useMock: true, baseUrl: PUBLIC_API_BASE_URL }
     : { useMock: USE_MOCK, baseUrl: DEFAULT_API_BASE_URL };
 
 let defaultConnection = { ...connection };

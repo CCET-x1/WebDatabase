@@ -180,7 +180,7 @@ function searchParams() {
     };
 }
 
-function resetFilters() {
+function clearSearchCriteria() {
     for (const input of document.querySelectorAll('input[name="tags"], input[name="platforms"], input[name="price"]')) {
         input.checked = input.name === "price" && input.value === "";
     }
@@ -190,6 +190,10 @@ function resetFilters() {
     byId("min-price").value = "";
     byId("max-price").value = "";
     byId("sort-select").value = "default";
+}
+
+function resetFilters() {
+    clearSearchCriteria();
     refreshSearch();
 }
 
@@ -283,13 +287,7 @@ function displayDashboard(stats) {
         time.textContent = `資料更新 ${updated.toLocaleString("zh-TW")}`;
     }
     renderDashboard(stats, {
-        onTag(label) {
-            resetFilters();
-            ensureTagOption(label);
-            const input = [...byId("tag-filters").querySelectorAll("input")].find(node => node.value === label);
-            if (input) input.checked = true;
-            navigate("search");
-        },
+        onTag(label) { runExampleSearch({ tag: label }); },
         async onPoint(point) {
             try {
                 const game = await findGame(point);
@@ -378,9 +376,7 @@ async function render() {
                 const row = element("div", "author-row");
                 const browse = element("button", "btn-secondary", author.name);
                 browse.addEventListener("click", () => {
-                    resetFilters();
-                    byId("global-search").value = author.name;
-                    navigate("search");
+                    runExampleSearch({ keyword: author.name });
                 });
                 const remove = element("button", "btn-secondary", "取消追蹤");
                 remove.addEventListener("click", () => {
@@ -531,10 +527,14 @@ byId("connection-form").addEventListener("submit", event => {
         byId("connection-error").textContent = error.message;
     }
 });
-byId("use-mock").addEventListener("click", () => {
-    saveConnection(true, getConnection().baseUrl);
+function useExhibitionSnapshot() {
+    saveConnection("mock", getConnection().baseUrl);
     showNotice("");
     updateStatus();
+}
+
+byId("use-mock").addEventListener("click", () => {
+    useExhibitionSnapshot();
     render();
 });
 function ensureOption(id, name, value) {
@@ -549,6 +549,31 @@ function ensureOption(id, name, value) {
     container.append(label);
 }
 function ensureTagOption(tag) { ensureOption("tag-filters", "tags", tag); }
+
+function runExampleSearch({ keyword = "", tag } = {}) {
+    clearSearchCriteria();
+    byId("global-search").value = keyword;
+    if (tag) {
+        ensureTagOption(tag);
+        const input = [...byId("tag-filters").querySelectorAll("input")].find(node => node.value === tag);
+        if (input) input.checked = true;
+    }
+    searchPage = 1;
+    navigate("search");
+}
+
+byId("demo-search").addEventListener("click", () => runExampleSearch({ keyword: "The Freak Circus" }));
+byId("demo-horror").addEventListener("click", () => runExampleSearch({ tag: "Horror" }));
+function openExhibitionTab(target) {
+    navigate(target);
+    byId(`tab-btn-${target}`).focus();
+}
+
+byId("demo-dashboard").addEventListener("click", () => openExhibitionTab("dashboard"));
+byId("demo-collection").addEventListener("click", () => {
+    if (!getConnection().useMock) useExhibitionSnapshot();
+    openExhibitionTab("collection");
+});
 
 byId("test-connection").addEventListener("click", async event => {
     const button = event.currentTarget;
@@ -571,8 +596,9 @@ byId("clear-search").addEventListener("click", () => {
 });
 byId("clear-explore").textContent = `清除探索規則（★${HIDDEN_GEM.minRating}+、${HIDDEN_GEM.minRatingCount}～${HIDDEN_GEM.maxRatingCount} 人）`;
 byId("explore-games").addEventListener("click", () => {
-    resetFilters();
+    clearSearchCriteria();
     explore = true;
+    searchPage = 1;
     navigate("search");
 });
 const smallViewport = matchMedia("(max-width: 768px)");
