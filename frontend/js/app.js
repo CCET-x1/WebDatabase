@@ -287,7 +287,7 @@ function displayDashboard(stats) {
         time.textContent = `資料更新 ${updated.toLocaleString("zh-TW")}`;
     }
     renderDashboard(stats, {
-        onTag(label) { runExampleSearch({ tag: label }); },
+        onTag(label) { applySearch({ tag: label }); },
         async onPoint(point) {
             try {
                 const game = await findGame(point);
@@ -376,7 +376,7 @@ async function render() {
                 const row = element("div", "author-row");
                 const browse = element("button", "btn-secondary", author.name);
                 browse.addEventListener("click", () => {
-                    runExampleSearch({ keyword: author.name });
+                    applySearch({ keyword: author.name });
                 });
                 const remove = element("button", "btn-secondary", "取消追蹤");
                 remove.addEventListener("click", () => {
@@ -527,14 +527,10 @@ byId("connection-form").addEventListener("submit", event => {
         byId("connection-error").textContent = error.message;
     }
 });
-function useExhibitionSnapshot() {
+byId("use-mock").addEventListener("click", () => {
     saveConnection("mock", getConnection().baseUrl);
     showNotice("");
     updateStatus();
-}
-
-byId("use-mock").addEventListener("click", () => {
-    useExhibitionSnapshot();
     render();
 });
 function ensureOption(id, name, value) {
@@ -550,7 +546,7 @@ function ensureOption(id, name, value) {
 }
 function ensureTagOption(tag) { ensureOption("tag-filters", "tags", tag); }
 
-function runExampleSearch({ keyword = "", tag } = {}) {
+function applySearch({ keyword = "", tag } = {}) {
     clearSearchCriteria();
     byId("global-search").value = keyword;
     if (tag) {
@@ -561,19 +557,6 @@ function runExampleSearch({ keyword = "", tag } = {}) {
     searchPage = 1;
     navigate("search");
 }
-
-byId("demo-search").addEventListener("click", () => runExampleSearch({ keyword: "The Freak Circus" }));
-byId("demo-horror").addEventListener("click", () => runExampleSearch({ tag: "Horror" }));
-function openExhibitionTab(target) {
-    navigate(target);
-    byId(`tab-btn-${target}`).focus();
-}
-
-byId("demo-dashboard").addEventListener("click", () => openExhibitionTab("dashboard"));
-byId("demo-collection").addEventListener("click", () => {
-    if (!getConnection().useMock) useExhibitionSnapshot();
-    openExhibitionTab("collection");
-});
 
 byId("test-connection").addEventListener("click", async event => {
     const button = event.currentTarget;

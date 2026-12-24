@@ -16,10 +16,6 @@
     <nav class="navbar sticky top-0 z-50" role="navigation" aria-label="主導覽列">
         <div class="page-shell">
             <h1 class="brand-name"><img class="brand-logo" src="./favicon.svg" width="32" height="32" alt=""> itch.io 獨立遊戲數據系統</h1>
-            <div class="project-progress">
-                <p><strong>專題展演版</strong> · Live API 已上線</p>
-                <p><a class="progress-link" href="https://github.com/CCET-x1/WebDatabase/blob/codex/frontend-handoff/README.md#專案進度與狀態">交付 README</a> · <a class="progress-link" href="https://ccet-x1-webdatabase-api.onrender.com/docs">API 文件</a> · <a class="progress-link" href="https://ccet-x1-webdatabase-api.onrender.com/api/health">API 狀態</a></p>
-            </div>
             <div class="nav-layout">
                 <!-- 中間：分頁切換 -->
                 <div class="nav-tabs" role="tablist" aria-label="主要功能分頁">
@@ -39,7 +35,7 @@
                     <!-- 全域關鍵字即時搜尋框 -->
                     <div class="relative">
                         <label for="global-search" class="sr-only">全域遊戲搜尋</label>
-                        <input type="search" id="global-search" list="game-suggestions" autocomplete="off" placeholder="搜尋遊戲名稱或開發者..." 
+                        <input type="search" id="global-search" list="game-suggestions" autocomplete="off" placeholder="搜尋名稱或開發者"
                                class="search-input w-64 pl-3 pr-10 py-2 rounded-lg bg-bg-secondary border border-border-primary text-text-primary placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-neon-cyan/50 focus:border-transparent transition-all"
                                aria-label="全域遊戲搜尋">
                         <datalist id="game-suggestions"></datalist>
@@ -102,7 +98,7 @@
                 <h2 id="connection-title">API 連線設定</h2>
                 <label for="connection-mode">資料來源</label>
                 <select id="connection-mode" class="select-input">
-                    <option value="mock">展演快照（內建 itch.io 爬取資料）</option>
+                    <option value="mock">itch.io 爬取快照</option>
                     <option value="live">Live API</option>
                     <option value="auto">Auto（唯讀連線失敗時使用展示資料）</option>
                 </select>
@@ -135,29 +131,16 @@
         <noscript>請啟用 JavaScript 以使用儀表板。</noscript>
         <section id="tab-search" role="tabpanel" aria-labelledby="tab-btn-search" class="tab-panel">
             <div class="page-shell page-content">
-                <section class="exhibition-guide" aria-labelledby="exhibition-title">
-                    <div class="exhibition-intro">
-                        <h2 id="exhibition-title">探索 itch.io 獨立遊戲</h2>
-                        <p>從 itch.io 爬取快照搜尋遊戲、比較標籤與價格，收藏後查看同類遊戲推薦。</p>
-                    </div>
-                    <div class="exhibition-actions" role="group" aria-label="展演快速操作">
-                        <button id="demo-search" class="btn-primary" type="button">搜尋 The Freak Circus</button>
-                        <button id="demo-horror" class="btn-secondary" type="button">篩選 Horror</button>
-                        <button id="demo-dashboard" class="btn-secondary" type="button">開啟統計圖表</button>
-                        <button id="demo-collection" class="btn-secondary" type="button">體驗展示收藏</button>
-                    </div>
-                </section>
-
                 <div class="search-layout">
                     <!-- 左側篩選面板 -->
                     <aside aria-label="篩選條件">
                         <details class="filter-drawer" open>
                         <summary>篩選條件</summary>
                         <div class="filter-panel">
-                            <h2 class="filter-heading">多維度篩選 <span aria-hidden="true">★★★</span></h2>
+                            <h2 class="filter-heading">篩選條件</h2>
                             <!-- 遊戲標籤多選 -->
                             <fieldset class="filter-section">
-                                <legend class="filter-legend">遊戲標籤 <span aria-hidden="true">🎮</span></legend>
+                                <legend class="filter-legend">遊戲標籤</legend>
                                 <div class="filter-options" id="tag-filters" role="group" aria-label="遊戲標籤篩選">
                                     <!-- 由 JS 動態生成 -->
                                 </div>
@@ -165,7 +148,7 @@
 
                             <!-- 價格區間單選 -->
                             <fieldset class="filter-section">
-                                <legend class="filter-legend">價格區間 <span aria-hidden="true">💰</span></legend>
+                                <legend class="filter-legend">價格區間</legend>
                                 <div class="filter-options" id="price-filters" role="radiogroup" aria-label="價格區間篩選">
                                     <!-- 由 JS 動態生成 -->
                                 </div>
@@ -177,7 +160,7 @@
 
                             <!-- 支援平台多選 -->
                             <fieldset class="filter-section">
-                                <legend class="filter-legend">支援平台 <span aria-hidden="true">🕹️</span></legend>
+                                <legend class="filter-legend">支援平台</legend>
                                 <div class="filter-options" id="platform-filters" role="group" aria-label="支援平台篩選">
                                     <!-- 由 JS 動態生成 -->
                                 </div>
@@ -295,7 +278,6 @@
                     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                         <div>
                             <h2 class="text-3xl font-bold bg-gradient-to-r from-neon-cyan to-neon-orange bg-clip-text text-transparent">個人收藏與追蹤</h2>
-                            <p class="card-muted">在展演快照模式收藏一款遊戲，就能在這裡看到推薦如何更新。展示狀態儲存在目前瀏覽器。</p>
                         </div>
                         <div class="flex items-center gap-3" id="collection-user-info">
                             <!-- 由 JS 動態生成 -->
@@ -306,7 +288,7 @@
                 <!-- 上半部：我的收藏與追蹤清單 -->
                 <div class="collection-shell neon-box-cyan">
                     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-                        <h2 class="text-xl font-semibold text-text-primary">我的收藏與追蹤清單 <span aria-hidden="true">✨</span></h2>
+                        <h2 class="text-xl font-semibold text-text-primary">我的收藏與追蹤清單</h2>
                         <div class="flex items-center gap-2" role="group" aria-label="收藏檢視類型切換">
                             <button class="collection-tab-btn px-4 py-2 rounded-lg text-sm font-medium transition-all" data-type="all" aria-pressed="true">全部</button>
                             <button class="collection-tab-btn px-4 py-2 rounded-lg text-sm font-medium transition-all" data-type="collected" aria-pressed="false">已收藏</button>
@@ -338,7 +320,7 @@
                         <svg class="w-6 h-6 neon-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
                         </svg>
-                        猜你喜歡（基於標籤重疊推薦） <span aria-hidden="true">🕹️</span>
+                        猜你喜歡
                     </h2>
                     <div id="recommendations-grid" class="games-grid" role="list" aria-label="推薦遊戲清單">
                         <!-- 由 JS 動態生成 -->
