@@ -1,8 +1,6 @@
 # 後端查詢 API（成員 3）
 
-FastAPI 實作，只新增 `backend/` 目錄，不修改前端、`API_SPEC.md` 或其他既有程式。
-既有參數與回傳格式與前端 Mock / `API_SPEC.md` 一致，前端切換 Live API 即可使用；
-新增的篩選參數前端不送也不受影響。
+FastAPI 提供公開搜尋、篩選與統計，也包含可在本機啟用的展示帳號與推薦 API。對接格式見 [API 規格](../API_SPEC.md)。
 
 ## 啟動
 
@@ -106,8 +104,24 @@ python -m unittest discover -s backend/tests -t . -v
 評分與人數、關鍵字、類型/工具/發行日、複合條件、排序、分頁、
 統計格式、CORS 與錯誤格式。
 
-## 未包含（依規格待組員確認）
+## 本機展示帳號與推薦
 
-收藏 / 追蹤 / 推薦與登入（`/api/users/...`、`/api/auth/...`）需要先確認
-身分驗證方式（Session / JWT）與作者 ID 對應，本次查詢 API 不實作，
-避免在契約未定時先寫死。
+在 PowerShell 執行：
+
+```powershell
+$env:ENABLE_DEMO_USER_API = '1'
+python -m uvicorn backend.app:app --host 127.0.0.1 --port 8000
+```
+
+在 [本機 Swagger](http://127.0.0.1:8000/docs) 先呼叫 `GET /api/users`，再查 `GET /api/users/1/collections` 與 `GET /api/users/1/recommendations`。透過 `POST /api/users/1/collections` 切換收藏或遊戲追蹤後，可重查推薦結果。三組展示帳號的初始設定位於 `backend/data/mock_users.json`。
+
+展示狀態由同一程序內的請求共用，重啟後重置。這組路由只用於本機或私有展示環境。正式登入、跨裝置持久化，以及以作者 ID 為基礎的追蹤仍待整合。
+
+缺少向量時會用標籤 Jaccard 相似度。要測試語意推薦，可在本機從專案根目錄執行：
+
+```powershell
+python -m pip install sentence-transformers
+python -m backend.build_embeddings
+```
+
+指令產生 `backend/data/game_embeddings.json`。未產生向量時可直接驗收標籤推薦。FastAPI 的部署依賴無需安裝 sentence-transformers。

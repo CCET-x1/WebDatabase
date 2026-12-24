@@ -52,6 +52,12 @@ app.add_middleware(
 app.include_router(games_routes.router, prefix="/api")
 app.include_router(stats_routes.router, prefix="/api")
 
+# 展示帳號共用記憶體狀態，僅在本機或私有展示環境明確啟用。
+if os.environ.get("ENABLE_DEMO_USER_API") == "1":
+    from .routes import users as users_routes
+
+    app.include_router(users_routes.router, prefix="/api")
+
 
 def _error_response(status_code: int, code: str, message: str, details=None) -> JSONResponse:
     # API_SPEC.md 錯誤格式為 {success, error:{code,message,details}}；

@@ -1,10 +1,10 @@
 # 前後端 JSON 資料契約規格書
 
-> v1.1 · 成員 2（資料庫）、成員 3（查詢 API）、成員 4（前端）、成員 5（會員與推薦）對接使用。
+> v1.2 · 成員 2（資料庫）、成員 3（查詢 API）、成員 4（前端）、成員 5（會員與推薦）對接使用。
 
 ## 目前部署
 
-公開 FastAPI 已上線，從版本化的 itch.io 爬取 JSON 快照提供唯讀查詢。正式資料庫、登入、收藏寫入、開發者追蹤、後端推薦與歷史快照查詢待整合。
+公開 FastAPI 已上線，從版本化的 itch.io 爬取 JSON 快照提供唯讀查詢。展示帳號、收藏切換、遊戲追蹤與推薦 API 已整合至後端，可在本機啟用。正式資料庫、會員授權、開發者追蹤與歷史快照查詢待整合。
 
 - 公開 Base URL 為 `https://ccet-x1-webdatabase-api.onrender.com`。[線上 Swagger](https://ccet-x1-webdatabase-api.onrender.com/docs) · [健康檢查](https://ccet-x1-webdatabase-api.onrender.com/api/health)
 - 本機 FastAPI Base URL 為 `http://127.0.0.1:8000`。端點前綴為 `/api`，成功回傳 JSON 陣列或物件，分頁查詢使用指定的包裝格式。[後端啟動方式](./backend/README.md)
@@ -127,9 +127,13 @@ FastAPI 依載入的全站快照計算統計。此端點的結果與搜尋頁當
 
 Auto 模式在公開讀取遇到網路錯誤、逾時或 500／502／503／504 時可切回內建快照。前端保留 401／403 權限錯誤供未來有驗證的端點使用。
 
-## 3. 使用者收藏與追蹤 API（規劃中）
+## 3. 展示帳號、收藏與遊戲追蹤 API（本機）
 
-本節保留原始提案以供成員 5 對接。正式身分驗證、授權及作者追蹤模型仍待定。展示版收藏與追蹤由瀏覽器儲存。
+以 `ENABLE_DEMO_USER_API=1` 啟動後端後可使用本節和第 4 節的端點。公開部署預設關閉；同一後端程序內的請求共用展示狀態，重啟會重置。公開網站的個人功能目前仍使用瀏覽器本機儲存。 [本機啟動方式](./backend/README.md#本機展示帳號與推薦)
+
+### GET /api/users
+
+回傳展示帳號陣列。每筆含 `user_id`、`username`、`display_name`、`bio`、`preferred_tags`、`collected_count` 與 `followed_count`。
 
 ### GET /api/users/{user_id}/collections
 
@@ -187,7 +191,7 @@ Auto 模式在公開讀取遇到網路錯誤、逾時或 500／502／503／504 �
 | 欄位 | 型別 | 必填 | 說明 |
 |------|------|------|------|
 | game_id | integer | 是 | 目標遊戲 ID |
-| action | string | 是 | "collect" 切換收藏、"follow" 切換追蹤 |
+| action | string | 是 | "collect" 切換收藏、"follow" 切換遊戲追蹤 |
 
 #### 回傳範例（成功）
 
@@ -215,13 +219,13 @@ Auto 模式在公開讀取遇到網路錯誤、逾時或 500／502／503／504 �
 
 ---
 
-## 4. 推薦系統 API（規劃中）
+## 4. 展示推薦 API（本機）
 
-本節為後端推薦提案。展示版在前端依 Jaccard 相似度排序，並呈現命中標籤。範例中的 `match_score` 表示命中標籤數，正式推薦的分數定義仍待確認。
+推薦優先使用收藏遊戲向量與候選遊戲向量的餘弦相似度。缺少相容向量時改用標籤 Jaccard 相似度。沒有收藏標籤時使用展示帳號的偏好標籤。
 
 ### GET /api/users/{user_id}/recommendations
 
-**說明**：取得猜你喜歡推薦列表，基於使用者收藏遊戲的標籤重疊度計算。
+**說明**：取得排除已收藏遊戲的推薦陣列。Query `limit` 可指定回傳上限，預設 12，允許 1–50。
 
 #### 路徑參數
 
@@ -248,7 +252,9 @@ Auto 模式在公開讀取遇到網路錯誤、逾時或 500／502／503／504 �
     "is_collected": false,
     "is_followed": false,
     "matched_tags": ["Roguelike", "Action", "Indie"],
-    "match_score": 3
+    "match_score": 3,
+    "similarity_score": 0.6,
+    "recommend_mode": "tag_jaccard"
   },
   {
     "game_id": 11,
@@ -265,7 +271,9 @@ Auto 模式在公開讀取遇到網路錯誤、逾時或 500／502／503／504 �
     "is_collected": false,
     "is_followed": false,
     "matched_tags": ["Roguelike", "Action"],
-    "match_score": 2
+    "match_score": 2,
+    "similarity_score": 0.5,
+    "recommend_mode": "embedding_cosine"
   }
 ]
 ```
@@ -275,7 +283,9 @@ Auto 模式在公開讀取遇到網路錯誤、逾時或 500／502／503／504 �
 | 欄位 | 型別 | 說明 |
 |------|------|------|
 | matched_tags | string[] | 與使用者收藏遊戲標籤重疊的標籤清單 |
-| match_score | integer | 重疊標籤數量（分數越高越推薦） |
+| match_score | integer | 重疊標籤數量 |
+| similarity_score | number | 相似度，回傳值保留 4 位小數 |
+| recommend_mode | string | 每筆實際採用的方式，為 `embedding_cosine` 或 `tag_jaccard` |
 
 ---
 
@@ -285,7 +295,7 @@ Auto 模式在公開讀取遇到網路錯誤、逾時或 500／502／503／504 �
 | --- | --- |
 | `/api/auth/*` | 正式登入、註冊、登出與目前使用者。需定案 Session／Token、身分與權限驗證 |
 | `/api/follows` | 開發者追蹤。需確認作者 ID、資料模型與操作契約 |
-| `/api/users/{user_id}/collections`、`/api/users/{user_id}/recommendations` | 第 3、4 節保留既有提案。需確認驗證、資料持久化及推薦分數 |
+| `/api/users/{user_id}/collections`、`/api/users/{user_id}/recommendations` | 第 3、4 節已有展示實作。正式用途仍需確認授權、資料持久化及前端串接 |
 | `/api/games/{game_id}/snapshots` | 歷史快照留存與查詢條件待設計 |
 
 ### 組員待確認
@@ -299,5 +309,6 @@ Auto 模式在公開讀取遇到網路錯誤、逾時或 500／502／503／504 �
 
 | 版本 | 內容 |
 | --- | --- |
+| v1.2 | 加入本機展示帳號、收藏／遊戲追蹤與推薦契約 |
 | v1.1 | 補上已部署的查詢、分頁、統計、篩選選項與錯誤格式，標明個人功能與歷史資料的待實作狀態 |
 | v1.0 | 初版，定義查詢、收藏與推薦的對接提案 |
