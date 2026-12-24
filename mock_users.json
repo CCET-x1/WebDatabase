@@ -1,0 +1,29 @@
+[
+  {
+    "user_id": 1,
+    "username": "horror_fan",
+    "display_name": "恐怖敘事控（小雅）",
+    "bio": "偏愛恐怖、懸疑與視覺小說類獨立遊戲。",
+    "preferred_tags": ["Horror", "Visual Novel", "Mystery", "Romance"],
+    "collected_game_ids": [3631685],
+    "followed_game_ids": []
+  },
+  {
+    "user_id": 2,
+    "username": "action_rogue",
+    "display_name": "動作肉鴿玩家（阿哲）",
+    "bio": "喜歡高重玩性的 Roguelike、平台跳躍與動作遊戲。",
+    "preferred_tags": ["Roguelike", "Action", "Platformer", "Pixel Art"],
+    "collected_game_ids": [],
+    "followed_game_ids": []
+  },
+  {
+    "user_id": 3,
+    "username": "cozy_free",
+    "display_name": "免費休閒派（小安）",
+    "bio": "專找免費、療癒、解謎與短篇小品。",
+    "preferred_tags": ["Cozy", "Puzzle", "Casual", "Relaxing"],
+    "collected_game_ids": [],
+    "followed_game_ids": []
+  }
+]
