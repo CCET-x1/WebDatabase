@@ -29,6 +29,7 @@ let searchRequest;
 let navigate;
 let openAuth;
 let connectionState;
+let connectionProbe;
 
 function gameCard(game, recommended = false, compact = recommended) {
     const card = element("article", "game-card");
@@ -259,6 +260,20 @@ function updateStatus(state) {
     if (useMock) byId("data-updated").hidden = true;
 }
 
+function checkCollectionConnection() {
+    const { baseUrl, useMock } = getConnection();
+    if (useMock || connectionState === "LIVE" || connectionProbe) return;
+    updateStatus("CONNECTING 連線中");
+    const probe = checkHealth(baseUrl);
+    connectionProbe = probe;
+    const finish = state => {
+        if (connectionProbe !== probe) return;
+        connectionProbe = undefined;
+        if (tab === "collection" && !getConnection().useMock) updateStatus(state);
+    };
+    probe.then(() => finish("LIVE"), () => finish("OFFLINE 無法連線"));
+}
+
 function fallback(error) {
     useDemoFallback();
     searchPage = 1;
@@ -368,6 +383,7 @@ async function render() {
             }
             if (request === revision) displayDashboard(stats);
         } else {
+            checkCollectionConnection();
             byId("collection-count").textContent = "載入收藏與推薦…";
             const user = getCurrentUser();
             const signedIn = demoSignedIn();
@@ -508,7 +524,7 @@ document.addEventListener("keydown", event => {
     if (event.key === "Escape") setMenu(false);
 });
 statusButton.addEventListener("click", () => {
-    const { useMock, baseUrl } = getConnection();
+    const { baseUrl } = getConnection();
     byId("connection-mode").value = getConnection().mode;
     byId("health-result").textContent = "";
     byId("connection-url").value = baseUrl;
@@ -518,6 +534,7 @@ statusButton.addEventListener("click", () => {
 byId("close-connection").addEventListener("click", () => dialog.close());
 byId("reset-connection").addEventListener("click", () => {
     resetConnection();
+    connectionState = connectionProbe = undefined;
     dialog.close();
     showNotice("");
     updateStatus();
@@ -528,6 +545,7 @@ byId("connection-form").addEventListener("submit", event => {
     try {
         searchPage = 1;
         saveConnection(byId("connection-mode").value, byId("connection-url").value);
+        connectionState = connectionProbe = undefined;
         dialog.close();
         showNotice("");
         updateStatus();
@@ -538,6 +556,7 @@ byId("connection-form").addEventListener("submit", event => {
 });
 byId("use-mock").addEventListener("click", () => {
     saveConnection("mock", getConnection().baseUrl);
+    connectionState = connectionProbe = undefined;
     showNotice("");
     updateStatus();
     render();
