@@ -11,7 +11,8 @@
 | 公開展示網站 | [GitHub Pages](https://ccet-x1.github.io/WebDatabase/) |
 | 線上 API | [Swagger API 文件](https://ccet-x1-webdatabase-api.onrender.com/docs) · [健康檢查](https://ccet-x1-webdatabase-api.onrender.com/api/health) |
 | 原始碼與對接 | [交付分支](https://github.com/CCET-x1/WebDatabase/tree/codex/frontend-handoff) · [API 規格](./API_SPEC.md) · [後端啟動方式](./backend/README.md) |
-| 測試與部署 | [測試報告](./TEST_REPORT.md) · [GitHub Pages 部署紀錄](https://github.com/CCET-x1/WebDatabase/actions/workflows/deploy-pages.yml) |
+| 192 維推薦模型部署 | [GitHub Pages 部署紀錄](https://github.com/CCET-x1/WebDatabase/actions/runs/52617830185) · [Render 部署紀錄](https://dashboard.render.com/web/srv-dchb9bivcj2c73ai4shg/deploys/dep-dcq2d7vlot8c73es5gsg) · [部署提交 `d8a49f1`](https://github.com/CCET-x1/WebDatabase/commit/d8a49f1d77d6e9e6372c9bcd57317528506f8da7) |
+| 測試與歷次發布 | [測試報告](./TEST_REPORT.md) · [歷次 GitHub Pages 部署](https://github.com/CCET-x1/WebDatabase/actions/workflows/deploy-pages.yml) |
 
 ### 已完成與驗證
 
@@ -25,6 +26,23 @@
 | 自動測試 | 前端 9 項與後端 25 項測試通過，含 4 項展示收藏與推薦測試 |
 
 驗收 Live 模式時，在右上角連線設定選 Live API，並確認頁首顯示 `LIVE`。選「恢復預設」可回到內建快照。Render 服務閒置後，首次 Live 連線可能需要等待啟動。
+
+## 192 維遊戲推薦模型
+
+隊友訓練的 Transformer 模型提供 **540 款遊戲各一組 192 維向量**，以遊戲 ID 對應爬取快照。GitHub Pages 在部署時將後端的 JSON 複製到前端資料目錄。前端取瀏覽器內已收藏遊戲的平均向量，以餘弦相似度排列未收藏遊戲，並將結果標示為「模型推薦」。向量讀取失敗或沒有可用的收藏向量時，改用標籤相似度。尚無收藏時顯示熱門遊戲。 [向量檔](./backend/data/game_embeddings.json) · [前端向量讀取與計分](./frontend/js/recommender.js) · [推薦 API 抽象層](./frontend/js/api.js)
+
+Render 上的 FastAPI 與 GitHub Pages 使用同一部署提交。網站的搜尋與統計可切換至 Render 的 Live API。展出時的個人收藏、追蹤與推薦使用瀏覽器本機資料，請選「itch.io 爬取快照」。正式登入與跨裝置同步仍待整合。 [後端展示 API 啟用方式](./backend/README.md#本機展示帳號與推薦)
+
+### 線上驗證
+
+| 驗證項目 | 結果 |
+| --- | --- |
+| 公開向量檔 | SHA-256 與隊友交付檔一致，540 款遊戲皆對應 192 維向量 |
+| 收藏 Celeste 後的「猜你喜歡」 | 10 筆都顯示「模型推薦」，順序與用原始向量獨立計算的結果一致 |
+| Celeste 推薦前三筆 | Celeste 64: Fragments of the Mountain、Celeste Classic 2、CELESTE Classic |
+| 向量載入故障 | 模擬手機瀏覽器無法載入向量，收藏頁仍可顯示標籤推薦 |
+| Render 公開 API | 健康檢查回報 540 款遊戲。Horror 共 142 筆，每頁 12 筆時第 2 頁回傳 12 筆 |
+| 自動測試 | 前端 9 項、後端 25 項通過 |
 
 ### 未完成項目
 
@@ -77,8 +95,8 @@ python -m unittest discover -s backend/tests -t . -v
 ## GitHub Pages、HTTPS 與 CORS
 
 1. 在 GitHub 的 **Settings → Pages → Build and deployment → Source** 選 **GitHub Actions**。
-2. 在 **Actions → 部署前端至 GitHub Pages → Run workflow** 選 `codex/frontend-handoff`，等待工作流程完成。現行自動推送觸發條件為 `main` 的前端或部署流程變更。
-3. 工作流程直接發布 `frontend/`。線上 Live API 網址使用 HTTPS，連線設定填 Base URL，省略末尾的 `/api`。
+2. 在 **Actions → 部署前端至 GitHub Pages → Run workflow** 選 `codex/frontend-handoff`，等待工作流程完成。現行自動推送觸發條件為 `main` 的前端、向量檔或部署流程變更。
+3. GitHub Pages 工作流程將 `backend/data/game_embeddings.json` 複製到 `frontend/data/` 後發布。Render 目前從 `codex/frontend-handoff` 手動部署。線上 Live API 使用 HTTPS，連線設定填 Base URL，省略末尾的 `/api`。
 4. CORS 的來源包含 scheme、主機及必要的連接埠。GitHub Pages 來源填 `https://ccet-x1.github.io`，省略 Repository 路徑。
 
 現有 FastAPI 預設已允許團隊 GitHub Pages 及本機開發來源。可透過 `CORS_ORIGINS` 環境變數以逗號分隔覆寫。新服務的等效 FastAPI 設定如下：
@@ -120,8 +138,9 @@ CORS(app, resources={
 1. 開啟公開網站，確認右上角顯示「itch.io 爬取快照」。使用搜尋框查詢 `The Freak Circus`，清除關鍵字後再勾選 `Horror`，示範篩選與分頁。
 2. 開啟遊戲詳細資訊，展示價格類型、標籤與平台。
 3. 到儀表板查看 KPI、圖表提示與圖表連回搜尋的互動。
-4. 收藏一款遊戲並追蹤開發者，在個人頁展示瀏覽器本機收藏與依收藏更新的推薦。
-5. 如要驗收連線，在右上角切換 Live API。說明目前的資料流程為 itch.io 爬取與清洗 → JSON 快照 → FastAPI 查詢與 GitHub Pages 前端。正式資料庫、自動爬取及會員流程為後續整合項目。
+4. 搜尋並收藏 `Celeste`，進入「個人收藏與追蹤」，在「猜你喜歡」查看「模型推薦」標示。可用全新的瀏覽器工作階段驗收，讓推薦只根據本次收藏。
+5. 如果右上角顯示 `LIVE` 或開啟「登入／註冊」視窗，關閉視窗，從右上角連線設定按「恢復預設」。確認顯示「itch.io 爬取快照」後，再操作收藏與推薦。
+6. 如要驗收線上查詢，在右上角切換 Live API。說明目前的資料流程為 itch.io 爬取與清洗 → JSON 快照 → FastAPI 查詢與 GitHub Pages 前端。正式資料庫、自動爬取及會員流程為後續整合項目。
 
 ## 授權
 
