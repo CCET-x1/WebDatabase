@@ -86,6 +86,7 @@ test("收藏持久化、作者追蹤、Jaccard 推薦與詳細資料", async () 
     assert.notDeepEqual(recommendations, prior);
     assert(!recommendations.some(g => g.game_id === game.game_id));
     assert(recommendations.some(g => g.similarity > 0));
+    assert(recommendations.some(g => g.recommend_mode === "tag_jaccard"));
     api.toggleAuthor(91, game.authors[0]);
     assert.equal(api.followedAuthors(91)[0].name, game.authors[0].name);
     api.toggleAuthor(91, game.authors[0]);
@@ -93,6 +94,36 @@ test("收藏持久化、作者追蹤、Jaccard 推薦與詳細資料", async () 
     assert.equal((await api.findGame({ game_id: game.game_id })).title, game.title);
     await api.toggleCollection(91, game.game_id, "collect");
     assert.equal((await api.getUserCollections(91, "collected")).length, 0);
+});
+
+test("猜你喜歡以提交的 192 維向量排名並排除收藏", async () => {
+    const previous = globalThis.fetch;
+    const file = readFileSync(new URL("../backend/data/game_embeddings.json", import.meta.url));
+    const vectors = JSON.parse(file);
+    const vectorUrl = new URL("../frontend/data/game_embeddings.json", import.meta.url);
+    const game = MOCK_GAMES.find(item => item.title === "Celeste");
+    const user = 92;
+    globalThis.fetch = async url => {
+        assert.equal(String(url), vectorUrl.href);
+        return new Response(file);
+    };
+    try {
+        assert.equal(vectors[game.game_id].length, 192);
+        await api.toggleCollection(user, game.game_id, "collect");
+        const ranked = await api.getRecommendations(user);
+        assert.equal(ranked.length, 10);
+        assert(ranked.every(item => item.recommend_mode === "embedding_cosine"));
+        assert(!ranked.some(item => item.game_id === game.game_id));
+        const liked = vectors[game.game_id];
+        const cosine = vector => liked.reduce((sum, value, i) => sum + value * vector[i], 0) /
+            (Math.hypot(...liked) * Math.hypot(...vector));
+        const scores = ranked.map(item => cosine(vectors[item.game_id]));
+        assert(scores.every((score, index) => Math.abs(ranked[index].similarity - score) < 1e-10));
+        assert.deepEqual(scores, [...scores].sort((a, b) => b - a));
+    } finally {
+        await api.toggleCollection(user, game.game_id, "collect");
+        globalThis.fetch = previous;
+    }
 });
 
 test("Live 契約、未知欄位、HTTP 狀態、Auto 隔離與分頁回應", async () => {

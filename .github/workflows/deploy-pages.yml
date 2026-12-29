@@ -2,7 +2,7 @@ name: 部署前端至 GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ["frontend/**", ".github/workflows/deploy-pages.yml"]
+    paths: ["frontend/**", "backend/data/game_embeddings.json", ".github/workflows/deploy-pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -23,19 +23,27 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: actions/configure-pages@v5
-      - name: 以提交版本標記 JavaScript 入口
+      - name: 準備版本化的前端資源
         run: |
           python3 - <<'PY'
           from os import environ
           from pathlib import Path
+          from shutil import copyfile
 
-          path = Path("frontend/index.html")
-          html = path.read_text(encoding="utf-8")
-          entry = 'src="./js/app.js"'
-          if html.count(entry) != 1:
-              raise SystemExit("找不到唯一的前端入口")
-          versioned = f'src="./js/app.js?v={environ["GITHUB_SHA"]}"'
-          path.write_text(html.replace(entry, versioned), encoding="utf-8")
+          copyfile("backend/data/game_embeddings.json", "frontend/data/game_embeddings.json")
+          release = environ["GITHUB_SHA"]
+          for name, asset in (
+              ("index.html", "./js/app.js"),
+              ("js/app.js", "./api.js"),
+              ("js/api.js", "./recommender.js"),
+              ("js/recommender.js", "../data/game_embeddings.json"),
+          ):
+              path = Path("frontend") / name
+              source = path.read_text(encoding="utf-8")
+              reference = f'"{asset}"'
+              if source.count(reference) != 1:
+                  raise SystemExit(f"{path}：找不到唯一的 {asset} 引用")
+              path.write_text(source.replace(reference, f'"{asset}?v={release}"'), encoding="utf-8")
           PY
       - uses: actions/upload-pages-artifact@v4
         with:

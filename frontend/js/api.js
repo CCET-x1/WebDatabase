@@ -1,4 +1,5 @@
 import { adaptGamePage } from "./adapters.js";
+import { loadGameVectors, userVector, modelSimilarity } from "./recommender.js";
 /**
  * api.js - 前後端對接核心抽象層
  * 【前後端對接核心】統一封裝所有 fetch 請求
@@ -231,8 +232,8 @@ function paginate(array, page, limit) {
     };
 }
 
-/** 計算標籤重疊推薦分數 */
-function calculateRecommendations(catalog, userId, limit = 10) {
+/** 優先以收藏向量排序，沒有向量時依標籤相似度。 */
+async function calculateRecommendations(catalog, userId, limit = 10) {
     const collections = readMockCollections(userId);
     
     // 取得使用者收藏的遊戲 ID
@@ -249,7 +250,9 @@ function calculateRecommendations(catalog, userId, limit = 10) {
             .map(g => ({ ...g, is_followed: Boolean(collections[g.game_id]?.followed), matched_tags: [], match_score: 0 }));
     }
     
-    // 收集使用者收藏遊戲的所有標籤
+    const vectors = await loadGameVectors();
+    const preference = userVector(vectors, collectedGameIds);
+    // 保留命中標籤供介面解釋，向量不可用時也能計算 Jaccard。
     const userTags = new Set();
     collectedGameIds.forEach(id => {
         const game = catalog.find(g => g.game_id === id);
@@ -263,14 +266,17 @@ function calculateRecommendations(catalog, userId, limit = 10) {
         .filter(g => !collections[g.game_id]?.collected)
         .map(game => {
             const matched = game.tags.filter(t => userTags.has(t.toLowerCase()));
+            const score = modelSimilarity(preference, vectors?.[game.game_id]);
+            const totalTags = new Set([...userTags, ...game.tags.map(tag => tag.toLowerCase())]).size;
             return {
                 ...game,
                 matched_tags: matched,
                 match_score: matched.length,
-                similarity: matched.length / Math.max(1, new Set([...userTags, ...game.tags.map(tag => tag.toLowerCase())]).size)
+                recommend_mode: score === null ? "tag_jaccard" : "embedding_cosine",
+                similarity: score ?? matched.length / Math.max(1, totalTags)
             };
         })
-        .filter(g => g.match_score > 0) // 至少有一個標籤重疊
+        .filter(game => preference ? game.recommend_mode === "embedding_cosine" : game.match_score > 0)
         .sort((a, b) => b.similarity - a.similarity || b.rating - a.rating)
         .slice(0, limit);
     
@@ -512,7 +518,7 @@ export async function toggleCollection(userId, gameId, action) {
 }
 
 /**
- * 取得推薦遊戲（基於標籤重疊）
+ * 取得推薦遊戲，優先使用團隊模型的 192 維向量
  * @param {number} userId
  * @param {number} [limit=10]
  * @returns {Promise<Game[]>}
@@ -524,7 +530,7 @@ export async function getRecommendations(userId, limit = 10) {
     
     if (getConnection().useMock) {
         await new Promise(r => setTimeout(r, 250));
-        const recommendations = calculateRecommendations(await loadMockGames(), userId, limit);
+        const recommendations = await calculateRecommendations(await loadMockGames(), userId, limit);
         debugLog("getRecommendations Mock 回傳:", recommendations);
         return recommendations;
     }

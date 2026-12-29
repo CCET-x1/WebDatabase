@@ -36,7 +36,14 @@ function gameCard(game, recommended = false, compact = recommended) {
     const media = element("div", "card-media");
     const cover = element("div", "cover-frame");
     media.append(cover);
-    if (recommended) media.append(element("p", "match-score", `推薦標籤 · ${game.match_score} 分`));
+    if (recommended) {
+        const model = game.recommend_mode === "embedding_cosine";
+        const label = model ? "模型推薦" : game.match_score ? "標籤推薦" : "熱門遊戲";
+        const badge = element("p", "match-score", label);
+        if (model) badge.title = "使用 192 維遊戲向量排序";
+        media.append(badge);
+        card.dataset.recommendMode = game.recommend_mode ?? "popular";
+    }
     cover.style.setProperty("--cover-hue", String((game.game_id * 57) % 360));
     const image = element("img", "game-card-cover");
     image.alt = `${game.title}封面`;
@@ -112,7 +119,9 @@ function gameCard(game, recommended = false, compact = recommended) {
     if (compact && game.collected_at) body.append(element("p", "card-muted", `收藏於 ${new Date(game.collected_at).toLocaleDateString("zh-TW")}`));
     if (recommended && game.matched_tags.length) {
         const matches = element("p", "matched-tags", "命中標籤");
-        if (typeof game.similarity === "number") matches.title = `標籤 Jaccard 相似度 ${Math.round(game.similarity * 100)}%`;
+        if (game.recommend_mode === "tag_jaccard") {
+            matches.title = `標籤 Jaccard 相似度 ${Math.round(game.similarity * 100)}%`;
+        }
         matches.append(...game.matched_tags.map(tag => element("span", "tag-pill", `#${tag}`)));
         body.append(matches);
     }

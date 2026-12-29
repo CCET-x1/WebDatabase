@@ -27,6 +27,8 @@ Thumbs.db
 
 # 組員個人後端連線設定
 /frontend/js/config.local.js
+# Pages 由後端資料目錄複製同一份向量，避免提交兩份。
+frontend/data/game_embeddings.json
 
 # 建置產物
 dist/
