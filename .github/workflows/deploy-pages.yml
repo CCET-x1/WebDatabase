@@ -35,6 +35,7 @@ jobs:
           for name, asset in (
               ("index.html", "./js/app.js"),
               ("js/app.js", "./api.js"),
+              ("js/app.js", "./auth.js"),
               ("js/api.js", "./recommender.js"),
               ("js/recommender.js", "../data/game_embeddings.json"),
           ):

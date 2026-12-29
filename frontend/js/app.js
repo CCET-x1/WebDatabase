@@ -77,7 +77,7 @@ function gameCard(game, recommended = false, compact = recommended) {
     const actions = element("div", "game-card-actions");
     for (const [action, active, label, icon] of [
         ["collect", demoSignedIn() && game.is_collected, "收藏", "♥"],
-        ["follow", followedAuthors(getCurrentUser()).some(author => author.id === game.authors?.[0]?.id), "追蹤開發者", "🔔"]
+        ["follow", demoSignedIn() && followedAuthors(getCurrentUser()).some(author => author.id === game.authors?.[0]?.id), "追蹤開發者", "🔔"]
     ]) {
         if (recommended && action === "follow") continue;
         const button = element("button", `btn-icon action-${action} ${active ? "active" : ""}`);
@@ -248,7 +248,7 @@ function updateStatus(state) {
     if (state) connectionState = state;
     statusButton.dataset.live = String(!useMock && connectionState === "LIVE");
     statusButton.textContent = `● ${useMock ? "itch.io 爬取快照" : (connectionState ?? "CONNECTING 連線中")}`;
-    const hasDemoAccount = useMock && demoSignedIn();
+    const hasDemoAccount = demoSignedIn();
     byId("user-menu-btn").hidden = !hasDemoAccount;
     byId("open-auth").hidden = hasDemoAccount;
     if (!hasDemoAccount) setMenu(false);
@@ -267,7 +267,7 @@ function fallback(error) {
 }
 
 async function updateCollection(game, action, button) {
-    if (!getConnection().useMock || !demoSignedIn()) {
+    if (!demoSignedIn()) {
         openAuth();
         return;
     }
@@ -277,7 +277,7 @@ async function updateCollection(game, action, button) {
     const userId = getCurrentUser();
     try {
         if (action === "follow") toggleAuthor(userId, game.authors?.[0]);
-        else await toggleCollection(userId, game.game_id, action);
+        else await toggleCollection(userId, game.game_id, action, game);
     } catch (error) {
         showNotice(error.message);
     } finally {
@@ -370,16 +370,16 @@ async function render() {
         } else {
             byId("collection-count").textContent = "載入收藏與推薦…";
             const user = getCurrentUser();
-            const signedIn = useMock && demoSignedIn();
+            const signedIn = demoSignedIn();
             const [games, recommendations] = signedIn ? await Promise.all([
                 getUserCollections(user, "collected"), getRecommendations(user)
             ]) : [[], []];
             if (request !== revision) return;
-            byId("collection-user-info").textContent = signedIn ? `展示帳號 ${user}` : "請先登入";
+            byId("collection-user-info").textContent = signedIn ? `展示帳號 ${user} · 收藏儲存在此瀏覽器` : "請使用展示帳號";
             const authors = signedIn ? followedAuthors(user) : [];
             const query = byId("collection-search").value.trim().toLowerCase();
             const shown = games.filter(game => [game.title, game.developer].some(value => value.toLowerCase().includes(query)));
-            byId("collection-count").textContent = signedIn ? `已收藏 ${games.length} 款 · 追蹤 ${authors.length} 位開發者` : (useMock ? "請使用展示帳號" : "正式會員介面待後端確認");
+            byId("collection-count").textContent = signedIn ? `已收藏 ${games.length} 款 · 追蹤 ${authors.length} 位開發者` : "請使用展示帳號";
             byId("collection-list").replaceChildren(...(collectionType === "followed" ? [] : shown.map(game => gameCard(game, false, true))));
             byId("followed-authors").replaceChildren(...(collectionType === "collected" ? [] : authors.filter(author => author.name.toLowerCase().includes(query)).map(author => {
                 const row = element("div", "author-row");
@@ -402,11 +402,11 @@ async function render() {
     } catch (error) {
         if (request !== revision || error.name === "AbortError") return;
         byId("games-grid").setAttribute("aria-busy", "false");
-        if (canFallback(error, { mode, useMock })) {
+        if (activeTab !== "collection" && canFallback(error, { mode, useMock })) {
             fallback(error);
             await render();
         } else {
-            if (!useMock) updateStatus(error.offline || error.status >= 500 ? "OFFLINE 無法連線" : "LIVE API 回應錯誤");
+            if (activeTab !== "collection" && !useMock) updateStatus(error.offline || error.status >= 500 ? "OFFLINE 無法連線" : "LIVE API 回應錯誤");
             if (activeTab === "search") {
                 byId("games-grid").replaceChildren();
                 byId("pagination").hidden = true;
@@ -493,7 +493,7 @@ byId("global-search").addEventListener("input", () => {
 byId("user-menu-btn").addEventListener("click", () => {
     setMenu(byId("user-menu-btn").getAttribute("aria-expanded") !== "true");
 });
-for (const option of document.querySelectorAll(".user-option")) {
+for (const option of document.querySelectorAll(".user-option[data-user-id]")) {
     option.addEventListener("click", () => {
         setCurrentUser(Number(option.dataset.userId));
         setMenu(false);

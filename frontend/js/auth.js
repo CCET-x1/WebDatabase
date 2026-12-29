@@ -1,5 +1,3 @@
-import { getConnection } from "./config.js";
-
 const key = "itchio_demo_guest";
 let signedIn = true;
 try { signedIn = sessionStorage.getItem(key) !== "1"; } catch { /* 使用目前頁面的記憶體狀態 */ }
@@ -19,12 +17,11 @@ export function mountAuth(onChange) {
     const login = document.getElementById("demo-login");
     const logout = document.getElementById("demo-logout");
     function open() {
-        const mock = getConnection().useMock;
-        login.hidden = !mock || demoSignedIn();
-        logout.hidden = !mock || !demoSignedIn();
-        message.textContent = mock
-            ? (demoSignedIn() ? "目前使用展示帳號。請勿輸入真實密碼。" : "目前為展示訪客，收藏及追蹤需要展示帳號。")
-            : "正式登入與註冊待後端確認驗證契約。";
+        login.hidden = demoSignedIn();
+        logout.hidden = !demoSignedIn();
+        message.textContent = demoSignedIn()
+            ? "目前使用展示帳號。收藏與追蹤儲存在此瀏覽器。"
+            : "使用展示帳號即可收藏遊戲並查看推薦。收藏與追蹤儲存在此瀏覽器。";
         if (!dialog.open) dialog.showModal();
     }
     document.getElementById("open-auth").addEventListener("click", open);

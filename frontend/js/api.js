@@ -1,4 +1,4 @@
-import { adaptGamePage } from "./adapters.js";
+import { adaptGame, adaptGamePage } from "./adapters.js";
 import { loadGameVectors, userVector, modelSimilarity } from "./recommender.js";
 /**
  * api.js - 前後端對接核心抽象層
@@ -83,7 +83,7 @@ import {
 // ==========================================================================
 
 /** 取得當前使用者的收藏/追蹤狀態 */
-function readMockCollections(userId) {
+function readDemoCollections(userId) {
     try {
         const key = `${STORAGE_KEYS.USER_COLLECTIONS}${userId}`;
         const stored = localStorage.getItem(key);
@@ -95,7 +95,8 @@ function readMockCollections(userId) {
                     .map(([id, state]) => [id, {
                         collected: state.collected === true || state.is_collected === true,
                         followed: state.followed === true || state.is_followed === true,
-                        collected_at: typeof state.collected_at === "string" ? state.collected_at : null
+                        collected_at: typeof state.collected_at === "string" ? state.collected_at : null,
+                        game: String(state.game?.game_id) === id ? adaptGame(state.game) : null
                     }]));
             }
         }
@@ -107,7 +108,7 @@ function readMockCollections(userId) {
 }
 
 /** 儲存使用者的收藏/追蹤狀態 */
-function saveUserCollections(userId, collections) {
+function saveDemoCollections(userId, collections) {
     try {
         const key = `${STORAGE_KEYS.USER_COLLECTIONS}${userId}`;
         localStorage.setItem(key, JSON.stringify(collections));
@@ -116,38 +117,47 @@ function saveUserCollections(userId, collections) {
     }
 }
 
-/** 取得遊戲的收藏/追蹤狀態 */
-function getGameUserState(gameId, userId) {
-    const collections = readMockCollections(userId);
-    return collections[gameId] || { collected: false, followed: false };
+function withDemoCollectionStates(games, collections = readDemoCollections(getCurrentUserId())) {
+    return games.map(game => {
+        const state = collections[game.game_id];
+        return {
+            ...game,
+            is_collected: Boolean(state?.collected),
+            is_followed: Boolean(state?.followed),
+            collected_at: state?.collected_at ?? null
+        };
+    });
 }
 
-/** 設定遊戲的收藏/追蹤狀態 */
-function setGameUserState(gameId, userId, field, value) {
-    const collections = readMockCollections(userId);
-    if (!collections[gameId]) {
-        collections[gameId] = { collected: false, followed: false };
+async function loadDemoCatalog(collections) {
+    // 與模型版本對應的目錄。收藏自 LIVE 的新增遊戲也能以本機備存資料顯示。
+    const catalog = new Map((await loadMockGames()).map(game => [String(game.game_id), game]));
+    for (const [id, state] of Object.entries(collections)) {
+        if (state.game && !catalog.has(id)) catalog.set(id, state.game);
     }
-    collections[gameId][field] = value;
-    saveUserCollections(userId, collections);
-    return collections[gameId];
+    return [...catalog.values()];
 }
 
-/** 切換收藏/追蹤狀態 */
-function toggleGameUserState(gameId, userId, action) {
-    const collections = readMockCollections(userId);
-    if (!collections[gameId]) {
-        collections[gameId] = { collected: false, followed: false };
+/** 切換本機展示收藏或遊戲追蹤。 */
+function toggleGameUserState(gameId, userId, action, game) {
+    const collections = readDemoCollections(userId);
+    const state = collections[gameId] ?? { collected: false, followed: false };
+    const collecting = action === "collect";
+    const field = collecting ? "collected" : "followed";
+    state[field] = !state[field];
+    if (collecting) state.collected_at = state.collected ? new Date().toISOString() : null;
+    if (state.collected || state.followed) {
+        if (String(game?.game_id) === String(gameId)) state.game = game;
+        collections[gameId] = state;
+    } else {
+        delete collections[gameId];
     }
-    const field = action === "collect" ? "collected" : "followed";
-    collections[gameId][field] = !collections[gameId][field];
-    if (action === "collect") collections[gameId].collected_at = collections[gameId][field] ? new Date().toISOString() : null;
-    saveUserCollections(userId, collections);
-    return { 
-        game_id: gameId, 
-        is_collected: collections[gameId].collected, 
-        is_followed: collections[gameId].followed,
-        message: collections[gameId][field] ? `已加入${action === "collect" ? "收藏" : "追蹤"}` : `已移除${action === "collect" ? "收藏" : "追蹤"}`
+    saveDemoCollections(userId, collections);
+    return {
+        game_id: gameId,
+        is_collected: state.collected,
+        is_followed: state.followed,
+        message: `${state[field] ? "已加入" : "已移除"}${collecting ? "收藏" : "追蹤"}`
     };
 }
 
@@ -233,13 +243,12 @@ function paginate(array, page, limit) {
 }
 
 /** 優先以收藏向量排序，沒有向量時依標籤相似度。 */
-async function calculateRecommendations(catalog, userId, limit = 10) {
-    const collections = readMockCollections(userId);
+async function calculateRecommendations(catalog, collections, limit) {
     
     // 取得使用者收藏的遊戲 ID
     const collectedGameIds = Object.entries(collections)
         .filter(([, v]) => v.collected)
-        .map(([k]) => parseInt(k, 10));
+        .map(([id]) => id);
     
     if (collectedGameIds.length === 0) {
         // 沒有收藏遊戲，回傳高評分熱門遊戲
@@ -255,7 +264,7 @@ async function calculateRecommendations(catalog, userId, limit = 10) {
     // 保留命中標籤供介面解釋，向量不可用時也能計算 Jaccard。
     const userTags = new Set();
     collectedGameIds.forEach(id => {
-        const game = catalog.find(g => g.game_id === id);
+        const game = catalog.find(g => String(g.game_id) === id);
         if (game) {
             game.tags.forEach(t => userTags.add(t.toLowerCase()));
         }
@@ -382,10 +391,7 @@ export async function getGames(params = {}, signal) {
         // Mock 模式：前端完整模擬篩選邏輯
         const catalog = await loadMockGames(signal);
         
-        const userId = getCurrentUserId();
-        const collections = readMockCollections(userId);
-        
-        let filtered = catalog.filter(game => {
+        const filtered = catalog.filter(game => {
             return (
                 matchesKeyword(game, keyword) &&
                 matchesTags(game, tags) &&
@@ -396,19 +402,8 @@ export async function getGames(params = {}, signal) {
             );
         });
         
-        // 注入當前使用者的收藏/追蹤狀態
-        filtered = filtered.map(game => {
-            const state = collections[game.game_id] || { collected: false, followed: false };
-            return {
-                ...game,
-                is_collected: state.collected,
-                is_followed: state.followed
-            };
-        });
-        
-        filtered = sortGames(filtered, sort_by);
-        
-        const result = paginate(filtered, page, limit);
+        const result = paginate(sortGames(filtered, sort_by), page, limit);
+        result.data = withDemoCollectionStates(result.data);
         debugLog("getGames Mock 回傳:", result);
         return result;
     }
@@ -430,8 +425,10 @@ export async function getGames(params = {}, signal) {
         const payload = await fetchApi(`${getApiUrl("/games")}?${queryParams}`, { signal });
         const normalized = adaptGamePage(payload, limit);
         if (normalized.pagination && normalized.pagination.page !== page) throw new Error("後端分頁回應與請求不一致");
-        return normalized.pagination ? { data: normalized.games, pagination: normalized.pagination } :
+        const result = normalized.pagination ? { data: normalized.games, pagination: normalized.pagination } :
             paginate(normalized.games, page, limit);
+        result.data = withDemoCollectionStates(result.data);
+        return result;
     } catch (error) {
         debugError("getGames API 錯誤:", error);
         throw error;
@@ -460,81 +457,28 @@ export async function getStats() {
     }
 }
 
-/**
- * 取得使用者收藏/追蹤清單
- * @param {number} userId
- * @param {"all"|"collected"|"followed"} [type="all"]
- * @returns {Promise<Game[]>}
- */
-// 成員 5：回傳指定使用者已收藏或追蹤的遊戲，畫面在前端篩選。
+/** 取得目前瀏覽器中的展示收藏與追蹤。 */
 export async function getUserCollections(userId, type = "all") {
-    if (!getConnection().useMock) throw new Error("正式會員身分契約尚未接通");
-    debugLog("getUserCollections 請求:", { userId, type });
-    
-    if (getConnection().useMock) {
-        await new Promise(r => setTimeout(r, 200));
-        
-        const collections = readMockCollections(userId);
-        const collectedIds = Object.entries(collections)
-            .filter(([, v]) => {
-                if (type === "collected") return v.collected;
-                if (type === "followed") return v.followed;
-                return v.collected || v.followed;
-            })
-            .map(([k]) => parseInt(k, 10));
-        
-        const games = (await loadMockGames())
-            .filter(g => collectedIds.includes(g.game_id))
-            .map(g => {
-                const state = collections[g.game_id] || { collected: false, followed: false };
-                return { ...g, collected_at: state.collected_at, is_collected: state.collected, is_followed: state.followed };
-            });
-        
-        debugLog("getUserCollections Mock 回傳:", games);
-        return games;
-    }
-    
+    const collections = readDemoCollections(userId);
+    const selected = new Set(Object.entries(collections).filter(([, state]) => {
+        if (type === "collected") return state.collected;
+        if (type === "followed") return state.followed;
+        return state.collected || state.followed;
+    }).map(([id]) => id));
+    if (!selected.size) return [];
+    const catalog = await loadDemoCatalog(collections);
+    return withDemoCollectionStates(catalog.filter(game => selected.has(String(game.game_id))), collections);
 }
 
-/**
- * 切換收藏/追蹤狀態
- * @param {number} userId
- * @param {number} gameId
- * @param {"collect"|"follow"} action
- * @returns {Promise<CollectionToggleResponse>}
- */
-// 成員 5：POST 為狀態切換，逾時時前端不會自動重送。
-export async function toggleCollection(userId, gameId, action) {
-    if (!getConnection().useMock) throw new Error("正式會員身分契約尚未接通");
-    debugLog("toggleCollection 請求:", { userId, gameId, action });
-    
-    if (getConnection().useMock) {
-        await new Promise(r => setTimeout(r, 150));
-        const result = toggleGameUserState(gameId, userId, action);
-        debugLog("toggleCollection Mock 回傳:", result);
-        return result;
-    }
-    
+/** 展示帳號採用本機寫入，LIVE 只影響遊戲查詢與統計。 */
+export async function toggleCollection(userId, gameId, action, game) {
+    return toggleGameUserState(gameId, userId, action, game);
 }
 
-/**
- * 取得推薦遊戲，優先使用團隊模型的 192 維向量
- * @param {number} userId
- * @param {number} [limit=10]
- * @returns {Promise<Game[]>}
- */
-// 成員 5：推薦物件沿用遊戲欄位，另附 matched_tags 與 match_score。
+/** 用收藏與部署的 192 維向量產生推薦。 */
 export async function getRecommendations(userId, limit = 10) {
-    if (!getConnection().useMock) throw new Error("正式會員身分契約尚未接通");
-    debugLog("getRecommendations 請求:", { userId, limit });
-    
-    if (getConnection().useMock) {
-        await new Promise(r => setTimeout(r, 250));
-        const recommendations = await calculateRecommendations(await loadMockGames(), userId, limit);
-        debugLog("getRecommendations Mock 回傳:", recommendations);
-        return recommendations;
-    }
-    
+    const collections = readDemoCollections(userId);
+    return calculateRecommendations(await loadDemoCatalog(collections), collections, limit);
 }
 
 /**
@@ -583,7 +527,6 @@ export async function findGame(point) {
 
 // 成員 5：展示用開發者追蹤；正式作者身分及追蹤端點待確認。
 export function followedAuthors(userId) {
-    if (!getConnection().useMock) return [];
     try {
         const saved = JSON.parse(localStorage.getItem(`itchio_itch_snapshot_authors_${userId}`));
         return Array.isArray(saved) ? saved.filter(author => author?.id != null && typeof author.name === "string") : [];
@@ -591,7 +534,6 @@ export function followedAuthors(userId) {
 }
 
 export function toggleAuthor(userId, author) {
-    if (!getConnection().useMock) throw new Error("正式作者追蹤尚未接通");
     if (!author?.id) throw new Error("目前沒有可追蹤的開發者");
     const authors = followedAuthors(userId);
     const next = authors.some(item => item.id === author.id)

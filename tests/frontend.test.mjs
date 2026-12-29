@@ -126,6 +126,43 @@ test("猜你喜歡以提交的 192 維向量排名並排除收藏", async () => 
     }
 });
 
+test("LIVE 可保存展示收藏並以同一份 192 維模型推薦", async () => {
+    const previous = globalThis.fetch;
+    const originalUser = api.getCurrentUser();
+    const user = 2;
+    const celeste = MOCK_GAMES.find(game => game.title === "Celeste");
+    const liveOnly = { ...celeste, game_id: 9990001, title: "Live only" };
+    config.saveConnection("live", "https://api.example.net");
+    api.setCurrentUser(user);
+    const requests = [];
+    globalThis.fetch = async (url, options) => {
+        requests.push([new URL(url).pathname, options.method ?? "GET"]);
+        return Response.json([celeste, liveOnly]);
+    };
+    try {
+        await api.toggleCollection(user, celeste.game_id, "collect", celeste);
+        await api.toggleCollection(user, liveOnly.game_id, "collect", liveOnly);
+        const search = await api.getGames();
+        assert(search.data.every(game => game.is_collected));
+        const saved = await api.getUserCollections(user, "collected");
+        assert.deepEqual(new Set(saved.map(game => game.title)), new Set(["Celeste", "Live only"]));
+        const recommendations = await api.getRecommendations(user);
+        assert.equal(recommendations.length, 10);
+        assert(recommendations.every(game => game.recommend_mode === "embedding_cosine"));
+        assert(!recommendations.some(game => game.game_id === celeste.game_id));
+        assert.deepEqual(requests, [["/api/games", "GET"]]);
+        assert.equal(config.getConnection().mode, "live");
+        config.saveConnection("mock", "https://api.example.net");
+        assert.equal((await api.getUserCollections(user, "collected")).length, 2);
+    } finally {
+        await api.toggleCollection(user, liveOnly.game_id, "collect");
+        await api.toggleCollection(user, celeste.game_id, "collect");
+        api.setCurrentUser(originalUser);
+        globalThis.fetch = previous;
+        config.resetConnection();
+    }
+});
+
 test("Live 契約、未知欄位、HTTP 狀態、Auto 隔離與分頁回應", async () => {
     assert.equal(adaptGame({ id: 8, price: null, rating: null }).price_type, "unknown");
     assert.equal(adaptGame({ gameId: 8, authors: [{ name: "Studio" }] }).developer, "Studio");
@@ -147,7 +184,6 @@ test("Live 契約、未知欄位、HTTP 狀態、Auto 隔離與分頁回應", as
         assert.equal(requests[0][0].searchParams.get("price_type"), "free");
         assert.equal(requests[0][0].searchParams.get("min_price"), "0");
         assert.equal(result.data[0].rating, null);
-        await assert.rejects(api.toggleCollection(1, 500, "collect"), /會員身分/);
         assert.equal(requests.length, 1);
         globalThis.fetch = async () => Response.json({}, { status: 401 });
         await assert.rejects(api.getGames(), error => error.status === 401 && !config.canFallback(error));
@@ -220,7 +256,7 @@ test("模擬 DOM：三頁、詳細資訊、圖表生命週期與收藏更新", a
         querySelectorAll(selector) {
             if (selector === ".tab-btn") return tabs;
             if (selector === ".collection-tab-btn") return collectionTabs;
-            if (selector === ".user-option") return [];
+            if (selector === ".user-option[data-user-id]") return [];
             const match = selector.match(/^input\[name="([\w-]+)"\]/);
             return match ? filterInputs().filter(input => input.name === match[1] && (!selector.endsWith(":checked") || input.checked)) : filterInputs();
         },
